@@ -9,7 +9,7 @@ import WerTeamSection from "../components/WerTeamSection.astro";
 import WerKuratoriumSection from "../components/WerKuratoriumSection.astro";
 import WerInitiatorenSection from "../components/WerInitiatorenSection.astro";
 import WerTischSection from "../components/WerTischSection.astro";
-import WerPartnerSection from "../components/WerPartnerSection.astro";
+// import WerPartnerSection from "../components/WerPartnerSection.astro"; // vorerst ausgeblendet
 import MitmachenSection from "../components/MitmachenSection.astro";
 import ForumBridgeLine from "../components/ForumBridgeLine.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -17,9 +17,9 @@ import radfahrer from "../assets/hero/radfahrer.webp";
 
 const title = "Wer ist dabei? – WerkStadtForum";
 const description =
-  "Politik, Verwaltung, Eigentümer, Handel, Kultur, Wissenschaft und Kirchen: Wer im WerkStadtForum an einem Tisch sitzt.";
+  "Politik, Verwaltung, Investoren, Eigentümer, Handel, Kultur, Wissenschaft und Kirchen: Wer im WerkStadtForum an einem Tisch sitzt.";
 const lead =
-  "Politik, Verwaltung, Eigentümer, Handel, Kultur, Wissenschaft und Kirchen: Im WerkStadtForum sitzen Menschen zusammen, die sich sonst selten an einem Tisch begegnen. Hier siehst du, wer sie sind.";
+  "Politik, Verwaltung, Investoren, Eigentümer, Handel, Kultur, Wissenschaft und Kirchen: Im WerkStadtForum sitzen Menschen zusammen, die sich sonst selten an einem Tisch begegnen. Hier siehst du, wer sie sind.";
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const jsonLd = {
@@ -64,7 +64,8 @@ const jsonLd = {
       <WerTischSection />
       <div class="forum-bridge" data-worum-bridge style="--bridge-color: #b4e69a">
         <ForumBridgeLine />
-        <WerPartnerSection />
+        {/* „Mit Unterstützung von“ vorerst ausgeblendet – wird später wieder gebraucht */}
+        {/* <WerPartnerSection /> */}
         <MitmachenSection />
       </div>
     </main>

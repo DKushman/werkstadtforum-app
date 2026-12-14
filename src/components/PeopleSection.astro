@@ -5,9 +5,9 @@ import finanziererin from "../assets/hero/finanziererin.webp";
 
 const facts = [
   { kicker: "seit", value: "2019", suffix: "", label: "" },
-  { kicker: "", value: "65", suffix: "+", label: "Mitglieder" },
+  { kicker: "", value: "65", suffix: "+", label: "Mitglieder bei den Foren vor Ort" },
   { kicker: "", value: "4", suffix: "", label: "Meetings im Jahr" },
-  { kicker: "", value: "100", suffix: " %", label: "ehrenamtlich" },
+  { kicker: "", value: "18", suffix: "", label: "Fachleute ehrenamtlich" },
   { kicker: "", value: "2023", suffix: "", label: "auf der Biennale in Venedig" },
 ];
 
@@ -35,7 +35,7 @@ const stops = [
       Ein ziemlich voller <span class="people__mark">Tisch</span>.
     </h2>
     <p class="people__sub">
-      Nachbarn, Architektinnen, Händler, ein Pfarrer, Leute aus Politik und Verwaltung. Und online: du.
+      Eigentümer, Investoren, Handel, Politik, Verwaltung, Kultur und Nachbarschaft. Und online: du.
     </p>
   </header>
 
@@ -404,29 +404,29 @@ const stops = [
     }
   }
 
+  /* Mobil: keine Linie, alle Stationen links untereinander */
   @media (max-width: 639px) {
+    .people__line {
+      display: none;
+    }
+
     .people__trail {
-      padding-bottom: clamp(4.5rem, 11vh, 7rem);
+      padding-bottom: clamp(3rem, 8vh, 4.5rem);
     }
 
     .stops {
-      gap: clamp(4.5rem, 12vh, 7rem);
+      gap: clamp(2rem, 5vh, 3rem);
       width: 100%;
     }
 
-    .stop {
+    .stop,
+    .stop:nth-child(odd),
+    .stop:nth-child(even) {
+      align-self: stretch;
+      justify-content: flex-start;
       width: 100%;
       max-width: none;
-    }
-
-    .stop:nth-child(odd) {
-      justify-content: flex-start;
-      padding-inline-start: clamp(0.15rem, 1.2vw, 0.5rem);
-    }
-
-    .stop:nth-child(even) {
-      justify-content: flex-end;
-      padding-inline-end: clamp(0.15rem, 1.2vw, 0.5rem);
+      padding-inline: 0;
     }
 
     .stop__orb {

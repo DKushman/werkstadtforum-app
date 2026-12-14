@@ -4,7 +4,7 @@ import PageHero from "./PageHero.astro";
 import investor from "../assets/hero/investor.webp";
 
 const lead =
-  "Das WerkStadtForum ist ein offenes Forum für die Berliner City West. Hier diskutieren Nachbarn, Fachleute, Wirtschaft und Politik gemeinsam, wie sich die Gegend rund um [Ku'damm, Tauentzien, Breitscheidplatz und Zoo] entwickeln soll.";
+  "Das WerkStadtForum ist eine freiwillige Vereinigung für die Berliner City West. Wir bringen Investoren, Eigentümer, Politik, Verwaltung und Nachbarschaft an einen Tisch, um gemeinsam auszuhandeln, wie sich die City West klimagerecht weiterentwickelt.";
 
 const topicImg = (name: string) => `/about/topic/${name}.svg`;
 ---
@@ -15,6 +15,9 @@ const topicImg = (name: string) => `/about/topic/${name}.svg`;
   image={investor}
   flip
 >
+  <Fragment slot="actions">
+    <PillLink href="#was-wir-machen" label="So arbeiten wir" variant="on-beige" />
+  </Fragment>
   <section class="rise-sheet about-sheet" slot="sheet" aria-labelledby="plans-title">
     <div class="about-sheet__content">
       <div class="about-sheet__intro">
@@ -22,9 +25,9 @@ const topicImg = (name: string) => `/about/topic/${name}.svg`;
           Pläne gibt’s genug. Die meisten liegen in der Schublade.
         </h2>
         <p class="about-sheet__text">
-          Für die City West wurden über Jahre viele Konzepte geschrieben. Umgesetzt wurde davon
-          wenig. Wir glauben: Ein Plan funktioniert nur, wenn die Menschen vor Ort ihn mittragen.
-          Deshalb fragen wir sie, bevor entschieden wird.
+          Für die City West wurden viele Konzepte geschrieben, umgesetzt wurde wenig. Oft, weil die
+          Interessen zu weit auseinanderlagen. Wir setzen früher an: Wir holen alle Seiten an einen Tisch,
+          übersetzen zwischen ihnen und suchen den Weg, den alle mittragen.
         </p>
       </div>
 
@@ -39,7 +42,7 @@ const topicImg = (name: string) => `/about/topic/${name}.svg`;
             <img class="art art--hills" src={topicImg("hills")} alt="" width="200" height="42" style="--x: 0; --y: 58; --w: 200" loading="lazy" decoding="async" />
             <img class="art art--tree" src={topicImg("tree")} alt="" width="60" height="100" style="--x: 28; --y: 36; --w: 30" loading="lazy" decoding="async" />
           </span>
-          <span class="topic__label">Klima</span>
+          <span class="topic__label">Klimagerechter Umbau</span>
         </li>
         <li class="topic" style="--i: 1">
           <span class="topic__stage topic__stage--verkehr" aria-hidden="true">
@@ -86,7 +89,7 @@ const topicImg = (name: string) => `/about/topic/${name}.svg`;
       </ul>
 
       <div class="about-sheet__outro">
-        <p class="about-sheet__close">Große Themen. Die klären wir lieber gemeinsam.</p>
+        <p class="about-sheet__close">Große Themen, viele Interessen. Darum verhandeln wir sie gemeinsam.</p>
         <PillLink href="/#mitmachen" label="Mitmachen" />
       </div>
     </div>
@@ -521,11 +524,21 @@ const topicImg = (name: string) => `/about/topic/${name}.svg`;
     }
   }
 
+  @media (min-width: 841px) {
+    .topics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   /* Mobil: horizontal wischen, Karten rasten ein */
   @media (max-width: 840px) {
+    /* overflow-y: hidden – sonst wird die Leiste durch die Einblend-Verschiebung der Karten
+       auch vertikal scrollbar; touch-action: nur horizontales Wischen */
     .topics {
       display: flex;
       overflow-x: auto;
+      overflow-y: hidden;
+      touch-action: pan-x;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       margin-inline: calc(var(--gutter) * -1);

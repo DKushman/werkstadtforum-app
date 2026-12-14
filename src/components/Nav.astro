@@ -7,18 +7,17 @@ const section = (hash: string) => (onHome ? hash : `/${hash}`);
 
 const mainLinks = [
   { href: "/worum-gehts", label: "Worum geht's?" },
-  { href: "/was-wird-gebaut", label: "Was wird gebaut?" },
   { href: "/charta", label: "Charta 2040" },
   { href: "/foren-ergebnisse", label: "Foren & Ergebnisse" },
   { href: "/wer-ist-dabei", label: "Wer ist dabei?" },
   { href: "/mitmachen", label: "Mitmachen" },
+  { href: "/partner-werden", label: "Für Investoren" },
 ];
 
 /* Unten im Menü, klein. „Anmelden“ für alle Forum-Nutzer (nach Login: Avatar). */
 const subLinks = [
-  { href: "/anmelden", label: "Anmelden", icon: "user" },
-  { href: section("#partner"), label: "Partner werden", icon: "handshake" },
-  { href: section("#nachrichten"), label: "Kontakt", icon: "phone" },
+  { href: "https://forum.werkstadtforum.de/anmelden", label: "Anmelden", icon: "user" },
+  { href: "/kontakt", label: "Kontakt", icon: "phone" },
 ] as const;
 
 const legalLinks = [
@@ -48,7 +47,18 @@ const navRevealCount = mainLinks.length + subLinks.length;
 
     <div class="nav__actions">
       <a class="nav__cta cta cta--forum" href={section("#forum")}>Forum</a>
-      <a class="nav__cta cta cta--nachrichten" href={section("#nachrichten")}>Nachrichten</a>
+      <a class="nav__cta nav__cta--icon cta cta--nachrichten" href={section("#nachrichten")} aria-label="Nachrichten">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M20 15.5a2 2 0 0 1-2 2H8.5L4 21V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2zM8.5 9.5h7M8.5 13h4.5"
+          />
+        </svg>
+      </a>
     </div>
   </div>
 </header>
@@ -284,6 +294,17 @@ const navRevealCount = mainLinks.length + subLinks.length;
     gap: clamp(0.5rem, 1vw, 0.75rem);
   }
 
+  .nav__cta--icon {
+    width: max(44px, clamp(2.35rem, 2.65vw, 2.85rem));
+    padding: 0;
+  }
+
+  .nav__cta--icon svg {
+    display: block;
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
   @keyframes nav-in {
     from {
       opacity: 0;
@@ -440,6 +461,7 @@ const navRevealCount = mainLinks.length + subLinks.length;
   }
 
   .nav__close {
+    color: var(--beige);
     display: grid;
     place-items: center;
     width: 2.75rem;
@@ -449,7 +471,6 @@ const navRevealCount = mainLinks.length + subLinks.length;
     border: 0;
     border-radius: 0.65rem;
     background: transparent;
-    color: inherit;
     cursor: pointer;
     opacity: 0.92;
     transition: opacity 0.2s var(--ease-out);
@@ -565,7 +586,8 @@ const navRevealCount = mainLinks.length + subLinks.length;
     position: absolute;
     z-index: -1;
     inset: 0;
-    border-radius: 0.22rem;
+    /* rechts rund wie das Menü-Panel (oben rechts + unten rechts) */
+    border-radius: 0.22rem 1.75rem 1.75rem 0.22rem;
     background: rgb(179 231 155 / 0.32);
     transform: scaleX(0);
     transform-origin: left center;
@@ -622,7 +644,7 @@ const navRevealCount = mainLinks.length + subLinks.length;
   }
 
   .nav__legal-link {
-    color: rgb(245 241 228 / 0.72);
+    color: var(--beige);
     font-size: clamp(0.68rem, 2vw, 0.76rem);
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -683,39 +705,52 @@ const navRevealCount = mainLinks.length + subLinks.length;
   }
 
   @media (max-width: 640px) {
+    /* Mobil ohne Leiste: Burger und Logo liegen einzeln fixed über der Seite.
+       .nav selbst darf keinen Stacking-Context bilden (kein fixed/z-index/transform/
+       view-transition-name), sonst mischt mix-blend-mode des Burgers nicht mit der Seite. */
     .nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 999;
-      padding: max(0.4rem, env(safe-area-inset-top, 0px)) var(--gutter) 0;
-      pointer-events: none;
-      background: linear-gradient(
-        to bottom,
-        var(--beige) 0,
-        var(--beige) env(safe-area-inset-top, 0px),
-        transparent env(safe-area-inset-top, 0px)
-      );
+      --nav-top: max(0.6rem, env(safe-area-inset-top, 0px));
+      position: static;
+      z-index: auto;
+      padding: 0;
+      view-transition-name: none;
+      animation: none;
     }
 
     .nav__shell {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 0.65rem;
-      padding: 0.5rem 0.75rem 0.5rem 0.65rem;
-      border-radius: 1.35rem;
-      background: #fff;
-      box-shadow: 0 0.35rem 1.75rem rgb(11 7 8 / 0.1);
+      display: block;
+    }
+
+    .nav__burger--mobile,
+    .nav__logo {
+      position: fixed;
+      top: var(--nav-top);
+      z-index: 999;
+      animation: nav-in 0.6s var(--ease-out) both;
     }
 
     .nav__burger--mobile {
-      order: 1;
+      left: calc(var(--gutter) - 0.55rem);
+      mix-blend-mode: difference;
     }
 
+    /* Weiß + difference: hell auf dunklen, dunkel auf hellen Flächen */
+    .nav__burger--mobile .nav__burger-bars,
+    .nav__burger--mobile .nav__burger-bars::before,
+    .nav__burger--mobile .nav__burger-bars::after {
+      background: #fff;
+    }
+
+    /* Logo wie der Burger per difference: Schrift weiß → dunkel auf hellen, hell auf dunklen Flächen */
     .nav__logo {
-      order: 2;
-      margin-left: auto;
+      top: calc(var(--nav-top) + 0.125rem);
+      right: var(--gutter);
+      width: 2.5rem;
+      mix-blend-mode: difference;
+    }
+
+    .nav__logo :global(.logo g) {
+      fill: #fff;
     }
 
     .nav__burger--desktop {
@@ -779,7 +814,12 @@ const navRevealCount = mainLinks.length + subLinks.length;
     }
 
     .nav__panel-wrap {
-      width: 100%;
+      width: calc(100% - 0.75rem);
+    }
+
+    /* Panel fährt mit gerundeten Ecken herein */
+    .nav__panel {
+      border-radius: 0 1.75rem 1.75rem 0;
     }
 
     .nav__drawer.is-closing .nav__panel-wrap {
@@ -794,7 +834,7 @@ const navRevealCount = mainLinks.length + subLinks.length;
 
   @media (max-width: 640px) and (hover: hover) {
     .nav__burger--mobile:hover {
-      background: rgb(11 7 8 / 0.06);
+      background: rgb(255 255 255 / 0.14);
     }
   }
 

@@ -1,0 +1,147 @@
+---
+/**
+ * Unterstrichener Textlink, über dem beim Hovern/Fokussieren ein Emoji in einem dunklen Kreis aufploppt.
+ * Liegt der Link in einer Maske mit overflow: hidden (Zeilen-Intro), bekommt der
+ * Elternabsatz data-emoji-mask: Solange der Link aktiv ist, wird die Maske geöffnet.
+ */
+interface Props {
+  href: string;
+  emoji: string;
+}
+
+const { href, emoji } = Astro.props;
+---
+
+<a class="emoji-link" href={href}
+  ><slot /><span class="emoji-link__pop" aria-hidden="true"
+    ><span class="emoji-link__glyph">{emoji}</span></span
+  ></a
+>
+
+<style is:global>
+  .emoji-link {
+    position: relative;
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: max(2px, 0.07em);
+    text-underline-offset: 0.14em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .emoji-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0.12em;
+    border-radius: 0.15em;
+  }
+
+  /* Dunkler Kreis, Größe unabhängig von der Textgröße begrenzt */
+  .emoji-link__pop {
+    --size: clamp(2.9rem, 2.3em, 4.5rem);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.12em);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0.35rem 1.1rem rgb(11 7 8 / 0.28);
+    font-weight: 400;
+    line-height: 1;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-50%, 0.2em, 0) scale(0.6);
+    transform-origin: 50% 100%;
+    will-change: transform, opacity;
+    /* Weghovern: an Ort und Stelle zügig ausblenden und leicht schrumpfen –
+       der Kreis wandert nicht in den Text und bleibt nirgends als Fleck stehen */
+    transition:
+      opacity 0.16s ease-out,
+      transform 0.2s ease-out;
+  }
+
+  .emoji-link__glyph {
+    display: block;
+    font-size: calc(var(--size) * 0.6);
+    transform: scale(0.7) rotate(-14deg);
+    transition: transform 0.2s ease-out;
+  }
+
+  .emoji-link:hover .emoji-link__pop,
+  .emoji-link:focus-visible .emoji-link__pop {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+    transition:
+      opacity 0.12s ease-out,
+      transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Emoji ploppt im Kreis federnd nach (die Feder dreht kurz über und zurück = Wackeln).
+     Alles läuft über Transitions: Beim Weghovern kehrt es von jeder Zwischenstellung sauber um. */
+  .emoji-link:hover .emoji-link__glyph,
+  .emoji-link:focus-visible .emoji-link__glyph {
+    transform: none;
+    transition: transform 0.6s cubic-bezier(0.34, 2.2, 0.5, 1) 0.04s;
+  }
+
+  /* Zeilenmaske öffnen, solange das Emoji zu sehen ist – .is-emoji-open hält sie offen,
+     bis das Emoji nach dem Loslassen ganz verschwunden ist (Intro ist dann längst durch) */
+  [data-emoji-mask]:has(.emoji-link:hover, .emoji-link:focus-visible),
+  [data-emoji-mask].is-emoji-open {
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .emoji-link__pop,
+    .emoji-link:hover .emoji-link__pop,
+    .emoji-link:focus-visible .emoji-link__pop {
+      transform: translate3d(-50%, 0, 0);
+      transition: opacity 0.2s ease;
+    }
+
+    .emoji-link__glyph,
+    .emoji-link:hover .emoji-link__glyph,
+    .emoji-link:focus-visible .emoji-link__glyph {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Maske erst schließen, wenn das Emoji nach dem Loslassen ausgeblendet ist
+  document.querySelectorAll<HTMLElement>(".emoji-link").forEach((link) => {
+    const mask = link.closest<HTMLElement>("[data-emoji-mask]");
+    const pop = link.querySelector<HTMLElement>(".emoji-link__pop");
+    if (!mask || !pop || link.dataset.emojiBound) return;
+    link.dataset.emojiBound = "";
+
+    let timer = 0;
+    const active = () => link.matches(":hover, :focus-visible");
+    const open = () => {
+      clearTimeout(timer);
+      mask.classList.add("is-emoji-open");
+    };
+    const close = () => {
+      if (!active()) mask.classList.remove("is-emoji-open");
+    };
+    const closeLater = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(close, 350); // Sicherheitsnetz, falls transitionend ausbleibt
+    };
+
+    link.addEventListener("pointerenter", open);
+    link.addEventListener("focus", open);
+    link.addEventListener("pointerleave", closeLater);
+    link.addEventListener("blur", closeLater);
+    pop.addEventListener("transitionend", (e) => {
+      if (e.propertyName === "opacity" && !active()) {
+        clearTimeout(timer);
+        close();
+      }
+    });
+  });
+</script>

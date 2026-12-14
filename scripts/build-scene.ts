@@ -1,14 +1,15 @@
 /**
- * Baut die Hero-Illustration aus der Original-SVG (src/assets/scene-original.svg).
+ * Baut die Hero-Illustration aus der Original-SVG (src/assets/scene-tisch.svg, Kopie von
+ * public/characters/derwsftisch.svg). Die Element-Indizes unten beziehen sich auf genau diese Datei.
  *
  * Performance-Konzept:
  *  - Alles Statische landet in einer Basis-SVG.
- *  - Jedes Objekt mit Dauer-Animation (Stifte, Münzen, Zirkel, Dampf, Wolken, Konfetti)
+ *  - Jedes Objekt mit Dauer-Animation (Stifte, Münzen, Dampf, Wolke, Konfetti)
  *    wird zu einer eigenen, kleinen <svg>-Ebene, die absolut über der Basis liegt.
  *    Animiert wird nur translate/rotate/scale/transform dieser Ebenen -> läuft komplett
  *    auf dem Compositor (GPU), ohne Style-Recalc oder Repaint auf dem Main-Thread.
- *  - Liegen in der Original-SVG Elemente über einem animierten Objekt (z. B. die Hand
- *    über dem Zirkel), werden sie als statische "Abdeckung" darüber gelegt, damit die
+ *  - Liegen in der Original-SVG Elemente über einem animierten Objekt (z. B. Linien auf
+ *    dem Bauplan über einem Stift), werden sie als statische "Abdeckung" darüber gelegt, damit die
  *    Zeichenreihenfolge exakt erhalten bleibt.
  *  - Die Pupillen bleiben in der Basis (werden nur bei Mausbewegung verschoben).
  *
@@ -17,11 +18,13 @@
 import { optimize } from "svgo";
 import { svgPathBbox } from "svg-path-bbox";
 
-const SRC = new URL("../src/assets/scene-original.svg", import.meta.url);
+const SRC = new URL("../src/assets/scene-tisch.svg", import.meta.url); // = public/characters/derwsftisch.svg
 const OUT = new URL("../src/assets/scene.json", import.meta.url);
 
-const VB = { w: 950, h: 430 }; // unten beschnitten: Tischbeine liegen wie im Design außerhalb
+const VB = { w: 620, h: 352 }; // komplette Zeichnung inkl. Tischbeine und Füße
 const PAD = 2; // Rand um Ebenen (Strokes, Antialiasing)
+/** Die Zeichnung ist kleiner skaliert als die alte (950er-Breite): Bewegungswege entsprechend kürzen */
+const K = 0.72;
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
@@ -30,7 +33,7 @@ type Box = { x: number; y: number; w: number; h: number };
 type Item = {
   id: string;
   idx: number[];
-  anim: "roll" | "wobble" | "hop" | "swing" | "steam" | "drift" | "float";
+  anim: "roll" | "wobble" | "hop" | "steam" | "drift" | "float";
   /** Drehpunkt in SVG-Einheiten, Standard: Mitte */
   origin?: [number, number];
   /** CSS-Variablen; bekommt die Ebenen-Box (für die %-Umrechnung) */
@@ -38,44 +41,42 @@ type Item = {
 };
 
 /** SVG-Einheiten -> Prozent der eigenen Ebene (translate-% bezieht sich auf die eigene Box) */
-const pctX = (v: number, b: Box) => `${round((v / b.w) * 100, 3)}%`;
-const pctY = (v: number, b: Box) => `${round((v / b.h) * 100, 3)}%`;
+const pctX = (v: number, b: Box) => `${round(((v * K) / b.w) * 100, 3)}%`;
+const pctY = (v: number, b: Box) => `${round(((v * K) / b.h) * 100, 3)}%`;
 
 // Pupillen (bleiben in der Basis, Klassen für src/scripts/hero.ts)
 const EYES: Record<string, number[]> = {
-  "eye eye--a": [354, 355], // Radfahrer
-  "eye eye--b": [358, 359], // Blauer Typ mit Bauplan
-  "eye eye--c": [293, 294], // Zylinder-Typ
-  "eye eye--d": [253, 257], // Architektin
+  "eye eye--a": [472, 473], // Radfahrer
+  "eye eye--b": [475, 476], // Blauer Typ mit Bauplan
+  "eye eye--c": [156, 157, 158], // Herr im Nadelstreifen
+  "eye eye--d": [410, 413], // Frau mit Brille
 };
 
-const CONFETTI = [462, 460, 468, 472, 474, 455, 477, 456, 466, 446, 454];
-const CONFETTI_T = [3.4, 4.1, 3.7, 4.6, 3.9, 4.3, 3.5, 4.8, 3.8, 4.4, 3.6];
-const CONFETTI_D = [-0.4, -2.1, -1.3, -3, -0.9, -2.6, -1.7, -0.2, -3.4, -1.1, -2.3];
+// Konfetti (403+404 ist ein zweiteiliger Schnipsel)
+const CONFETTI = [[543], [556], [557], [558], [559], [560], [561], [562], [563], [564], [565], [566], [567], [568], [403, 404]];
+const CONFETTI_T = [3.4, 4.1, 3.7, 4.6, 3.9, 4.3, 3.5, 4.8, 3.8, 4.4, 3.6, 4.2, 3.3, 4.7, 4];
+const CONFETTI_D = [-0.4, -2.1, -1.3, -3, -0.9, -2.6, -1.7, -0.2, -3.4, -1.1, -2.3, -2.9, -0.7, -1.9, -3.2];
 
 const ITEMS: Item[] = [
   {
     id: "pencil-a",
-    idx: range(27, 34),
+    idx: [...range(236, 243), 279],
     anim: "roll",
-    origin: [384, 326],
     vars: (b) => ({ "--tx": pctX(-1, b), "--ty": pctY(2.2, b), "--r": "-1.2deg", "--t": "5.6s", "--d": "0s", "--pd": "0.75s" }),
   },
   {
     id: "pencil-b",
-    idx: range(19, 26),
+    idx: range(227, 235),
     anim: "roll",
-    origin: [368, 358],
     vars: (b) => ({ "--tx": pctX(1.4, b), "--ty": pctY(-1.6, b), "--r": "1deg", "--t": "6.4s", "--d": "-2.4s", "--pd": "0.85s" }),
   },
   {
     id: "pen",
-    idx: [35, 36, 37, 54, 55, 56, 66],
+    idx: [244, 245, 246, 266, 267, 268],
     anim: "wobble",
-    origin: [640, 344],
     vars: () => ({ "--t": "4.6s", "--d": "-1.2s", "--pd": "0.95s" }),
   },
-  ...[range(7, 14), range(38, 44), range(45, 47), range(48, 53)].map(
+  ...[range(217, 224), range(255, 261), range(247, 254), range(262, 264)].map(
     (idx, i): Item => ({
       id: `coin-${i + 1}`,
       idx,
@@ -84,21 +85,18 @@ const ITEMS: Item[] = [
       vars: (b) => ({ "--hop": pctY(i === 0 ? 2 : 3.5, b), "--t": "5.2s", "--d": `${[1.4, 2.8, 4.1, 5.3][i]}s`, "--pd": `${round(1 + i * 0.06)}s` }),
     }),
   ),
-  { id: "compass", idx: [83, 84, 108, 114, 115], anim: "swing", origin: [633.3, 209.7], vars: () => ({}) },
-  { id: "steam-l", idx: [375, 379, 381], anim: "steam", origin: [206, 197], vars: () => ({ "--d": "0s" }) },
-  { id: "steam-r", idx: [380, 400, 401], anim: "steam", origin: [212, 197], vars: () => ({ "--d": "-1.2s" }) },
-  ...[464, 458, 407, 470].map(
-    (i, n): Item => ({
-      id: `cloud-${n + 1}`,
-      idx: [i],
-      anim: "drift",
-      vars: (b) => ({ "--dx": pctX(6, b), "--t": `${[11, 13, 10, 8][n]}s`, "--d": `${[-3, -7, -1, -4][n]}s` }),
-    }),
-  ),
+  { id: "steam-l", idx: [500, 502], anim: "steam", origin: [514, 147], vars: () => ({ "--d": "0s" }) },
+  { id: "steam-r", idx: [373], anim: "steam", origin: [520, 145.5], vars: () => ({ "--d": "-1.2s" }) },
+  {
+    id: "cloud-1",
+    idx: [555],
+    anim: "drift",
+    vars: (b) => ({ "--dx": pctX(6, b), "--t": "11s", "--d": "-3s" }),
+  },
   ...CONFETTI.map(
-    (i, n): Item => ({
+    (idx, n): Item => ({
       id: `confetti-${n + 1}`,
-      idx: [i],
+      idx,
       anim: "float",
       vars: (b) => ({ "--fy": pctY(-4, b), "--t": `${CONFETTI_T[n]}s`, "--d": `${CONFETTI_D[n]}s`, "--pd": `${round(0.55 + n * 0.05)}s` }),
     }),
@@ -110,7 +108,7 @@ const ITEMS: Item[] = [
 const original = await Bun.file(SRC).text();
 const elementRe = /<(path|rect)\b[^>]*\/>/g;
 const elements = original.match(elementRe) ?? [];
-if (elements.length !== 487) {
+if (elements.length !== 575) {
   throw new Error(`Unerwartete Elementanzahl ${elements.length} – Original-SVG geändert? Indizes prüfen.`);
 }
 

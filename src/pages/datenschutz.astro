@@ -1,38 +1,358 @@
 ---
 import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/legal.css";
+
+const title = "Datenschutz – WerkStadtForum";
+const description =
+  "Datenschutzerklärung für werkstadtforum.de und das Online-Forum: keine Werbung, kein Tracking, keine Analyse-Tools. Was wir speichern, wie lange und welche Rechte du hast.";
+
+const toc = [
+  { id: "verantwortlich", label: "Verantwortlich" },
+  { id: "hosting", label: "Hosting und Server-Protokolle" },
+  { id: "keine-tracker", label: "Keine Tracker, keine externen Dienste" },
+  { id: "cookies", label: "Cookies und Speicher im Browser" },
+  { id: "kontaktformular", label: "Kontaktformular" },
+  { id: "partner-werden", label: "Anfrage „Partner werden“" },
+  { id: "forum", label: "Online-Forum" },
+  { id: "speicherdauer", label: "Wie lange wir speichern" },
+  { id: "empfaenger", label: "Empfänger" },
+  { id: "rechte", label: "Deine Rechte" },
+  { id: "keine-automatisierung", label: "Keine automatisierten Entscheidungen" },
+  { id: "aenderungen", label: "Änderungen" },
+];
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Datenschutzerklärung",
+  description,
+  url: canonical.href,
+  inLanguage: "de-DE",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "WerkStadtForum",
+    url: Astro.site?.href ?? "https://werkstadtforum.de/",
+  },
+};
 ---
 
-<Base
-  title="Datenschutz – WerkStadtForum"
-  description="Hinweis zur Datenschutzerklärung des WerkStadtForums. Der vollständige Text folgt."
->
-  <main class="legal">
-    <h1>Datenschutz</h1>
-    <p>Die Datenschutzerklärung steht noch nicht. Dieser Hinweis ist ein Platzhalter.</p>
-    <p><a href="/">Zur Startseite</a></p>
-  </main>
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Nav />
+  <div class="page-sheet">
+    <main class="legal">
+      <header class="legal__head">
+        <h1 class="legal__title">Datenschutz&shy;erklärung</h1>
+        <p class="legal__stand">Stand: Oktober 2026</p>
+        <p class="legal__summary">
+          <strong>Kurz gesagt:</strong> Wir speichern nur, was Website und Forum zum Funktionieren brauchen. Keine
+          Werbung, kein Tracking, keine Analyse-Tools, keine Social-Media-Plugins.
+        </p>
+      </header>
+
+      <div class="legal__layout">
+        <nav class="legal__toc" aria-label="Inhalt">
+          <p class="legal__toc-label">Inhalt</p>
+          <ol>
+            {
+              toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <div class="legal__body">
+          <section id="verantwortlich" aria-labelledby="verantwortlich-h">
+            <h2 id="verantwortlich-h"><span>1</span> Verantwortlich</h2>
+            <address>
+              City-Dienst Gesellschaft für PR, Planen, Parken, Werben mbH<br />
+              Projekt „WerkStadtForum“<br />
+              Tauentzienstraße 11<br />
+              10789 Berlin
+            </address>
+            <p>
+              Vertreten durch die Geschäftsführer Gerd-Peter Huber und Dipl.-Kfm. Peter Ristau<br />
+              Telefon: <a href="tel:+493028860684">+49 30 2886 0684</a><br />
+              E-Mail: <a href="mailto:wsf@werkstadtforum.de">wsf@werkstadtforum.de</a>
+            </p>
+            <p>
+              Einen Datenschutzbeauftragten haben wir nicht benannt, da wir dazu nicht verpflichtet sind (Art. 37
+              DSGVO, § 38 BDSG). Bei Fragen zum Datenschutz schreib uns an
+              <a href="mailto:wsf@werkstadtforum.de">wsf@werkstadtforum.de</a>.
+            </p>
+            <p>
+              Diese Erklärung gilt für die Website werkstadtforum.de und das Online-Forum unter
+              forum.werkstadtforum.de.
+            </p>
+          </section>
+
+          <section id="hosting" aria-labelledby="hosting-h">
+            <h2 id="hosting-h"><span>2</span> Hosting und Server-Protokolle</h2>
+            <p>
+              Website und Forum laufen auf einem Server von DEVDESIGN STUDIO, Charlottenburger Straße 110A, 13086
+              Berlin. Der Server steht bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, in
+              Rechenzentren in Deutschland. DEVDESIGN STUDIO entwickelt und betreibt Website und Forum für uns. Mit
+              DEVDESIGN STUDIO und STRATO bestehen Verträge zur Auftragsverarbeitung nach Art. 28 DSGVO.
+            </p>
+            <p>
+              Bei jedem Seitenaufruf verarbeitet der Server technisch notwendig: IP-Adresse, Datum und Uhrzeit,
+              aufgerufene Adresse, Browser und Betriebssystem sowie die zuvor besuchte Seite (Referrer).
+              Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen Betrieb (Art. 6 Abs. 1
+              lit. f DSGVO). Diese Protokolle werden nach spätestens 7 Tagen gelöscht.
+            </p>
+          </section>
+
+          <section id="keine-tracker" aria-labelledby="keine-tracker-h">
+            <h2 id="keine-tracker-h"><span>3</span> Keine Tracker, keine externen Dienste</h2>
+            <p>
+              Schriften, Bilder und Skripte kommen von unserem eigenen Server. Wir binden keine Google Fonts, keine
+              Videos, keine Karten und keine Like-Buttons ein.
+            </p>
+            <p>
+              Einige Fotos stammen von Pexels. Wir speichern sie auf unserem Server. Dein Browser nimmt keinen
+              Kontakt zu Pexels auf.
+            </p>
+            <p>
+              Die Links zu LinkedIn und Instagram sind einfache Links. Erst wenn du sie anklickst, gelangst du zum
+              jeweiligen Anbieter. Dann gilt dessen Datenschutzerklärung.
+            </p>
+          </section>
+
+          <section id="cookies" aria-labelledby="cookies-h">
+            <h2 id="cookies-h"><span>4</span> Cookies und Speicher im Browser</h2>
+            <h3>Website</h3>
+            <p>
+              Die Website setzt keine Cookies. Für den Seitenübergang beim Öffnen des Menüs legt sie kurz einen
+              technischen Merker im Sitzungsspeicher deines Browsers ab („wsf-nav“). Er enthält keine Daten über
+              dich und verschwindet, wenn du den Tab schließt.
+            </p>
+            <h3>Forum</h3>
+            <dl class="legal__dl">
+              <div>
+                <dt><code>wsf_pid</code></dt>
+                <dd>
+                  Zufällige Teilnehmer-Kennung, damit pro Frage nur eine Stimme zählt und du deine eigenen Kommentare
+                  löschen kannst. Dauer: 12 Monate.
+                </dd>
+              </div>
+              <div>
+                <dt><code>wsf.session_token</code></dt>
+                <dd>Anmeldung (nur mit Konto). Dauer: 30 Tage.</dd>
+              </div>
+              <div>
+                <dt><code>wsf.session_data</code>, <code>wsf.two_factor</code></dt>
+                <dd>Technische Zwischenspeicher der Anmeldung. Dauer: wenige Minuten.</dd>
+              </div>
+              <div>
+                <dt>Lokaler Speicher</dt>
+                <dd>
+                  Dein zuletzt verwendeter Kommentar-Name und Ansichtseinstellungen. Dauer: bis du ihn löschst.
+                </dd>
+              </div>
+            </dl>
+            <p>
+              Diese Speicherungen sind unbedingt erforderlich, damit die Funktionen laufen, die du nutzen willst
+              (§ 25 Abs. 2 Nr. 2 TDDDG). Deshalb fragen wir nicht mit einem Cookie-Banner.
+            </p>
+          </section>
+
+          <section id="kontaktformular" aria-labelledby="kontaktformular-h">
+            <h2 id="kontaktformular-h"><span>5</span> Kontaktformular</h2>
+            <p>
+              Wenn du uns über das Kontaktformular schreibst, verarbeiten wir Name, E-Mail-Adresse, das gewählte
+              Thema und deine Nachricht. Wir nutzen die Angaben nur, um dir zu antworten.
+            </p>
+            <p>
+              Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Geht es um eine Zusammenarbeit,
+              ist es zusätzlich die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO).
+            </p>
+            <p>
+              Die Nachricht wird per E-Mail über die Server der STRATO GmbH an uns zugestellt. Wir löschen sie, wenn
+              dein Anliegen erledigt ist, spätestens nach 12 Monaten, sofern keine gesetzlichen Aufbewahrungspflichten
+              gelten. Deine Einwilligung kannst du jederzeit widerrufen.
+            </p>
+          </section>
+
+          <section id="partner-werden" aria-labelledby="partner-werden-h">
+            <h2 id="partner-werden-h"><span>6</span> Anfrage „Partner werden“</h2>
+            <p>
+              Über das Partnerformular verarbeiten wir Organisation, Art der Organisation, Website, Name, Funktion,
+              E-Mail-Adresse, Telefonnummer (freiwillig), die gewünschten Formen der Unterstützung und deine
+              Nachricht.
+            </p>
+            <p>
+              Wir verwenden die Angaben, um mit dir über eine Partnerschaft zu sprechen. Rechtsgrundlage ist die
+              Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO). Die Zustellung erfolgt per E-Mail über die
+              Server der STRATO GmbH. Kommt keine Partnerschaft zustande, löschen wir die Angaben nach 12 Monaten.
+            </p>
+          </section>
+
+          <section id="forum" aria-labelledby="forum-h">
+            <h2 id="forum-h"><span>7</span> Online-Forum (forum.werkstadtforum.de)</h2>
+
+            <h3>Abstimmen ohne Konto</h3>
+            <p>
+              Wenn du abstimmst, speichern wir deine Antwort, den Zeitpunkt und die zufällige Teilnehmer-Kennung aus
+              dem Cookie. Sie enthält nichts über dich. Freiwillig kannst du angeben, ob du in der City West wohnst,
+              arbeitest oder oft dort bist.
+            </p>
+
+            <h3>Kommentieren ohne Konto</h3>
+            <p>
+              Bei einem Kommentar speichern wir den Text, den Namen, den du angibst (oder „Anonym“), den Zeitpunkt,
+              die Teilnehmer-Kennung und eine zufällig zugewiesene Figur. Bewertungen von Kommentaren und Meldungen
+              speichern wir mit der Teilnehmer-Kennung, damit niemand mehrfach bewertet oder meldet.
+            </p>
+
+            <h3>Schutz vor Missbrauch</h3>
+            <p>
+              Vor dem Absenden löst dein Browser eine kleine Rechenaufgabe. Das läuft vollständig auf unserem Server
+              und in deinem Browser, ohne Captcha-Anbieter und ohne Datenweitergabe. Zusätzlich begrenzen wir, wie
+              oft in kurzer Zeit abgestimmt oder kommentiert werden kann. Dafür wird deine IP-Adresse mit einem
+              täglich wechselnden Schlüssel unkenntlich gemacht (gehasht) und nur kurz im Arbeitsspeicher gehalten,
+              nicht in der Datenbank.
+            </p>
+            <p>
+              Rechtsgrundlage für Abstimmen, Kommentieren und Missbrauchsschutz ist unser berechtigtes Interesse, eine
+              offene, niedrigschwellige Beteiligung zur Zukunft der City West anzubieten und sie vor Manipulation zu
+              schützen (Art. 6 Abs. 1 lit. f DSGVO). Du entscheidest selbst, ob und was du schreibst. Bitte nenne in
+              Kommentaren keine Daten über andere Personen.
+            </p>
+
+            <h3>Konto (freiwillig)</h3>
+            <p>
+              Für ein Konto speichern wir Benutzername, Anzeigename, E-Mail-Adresse, dein Passwort (nur als sicherer
+              Hash), die gewählte Figur, deinen freiwilligen Bezug zur City West, deine Einstellungen und den
+              Zeitpunkt deiner Zustimmung. Mit einem Konto kannst du Vorschläge ans Kuratorium schicken. Wenn du beim
+              Registrieren zustimmst, verknüpfen wir deine bisherigen anonymen Stimmen und Kommentare aus diesem
+              Browser mit dem Konto.
+            </p>
+            <p>
+              Rechtsgrundlage ist der Nutzungsvertrag nach unseren Nutzungsbedingungen (Art. 6 Abs. 1 lit. b DSGVO).
+              Mindestalter: 16 Jahre.
+            </p>
+
+            <h3>Partner und Kuratorium</h3>
+            <p>
+              Partner- und Kuratoriumskonten entstehen nur auf Einladung. Bei Partnern erscheint standardmäßig die
+              Organisation als Absender eingereichter Beiträge. Moderations- und Veröffentlichungsschritte
+              protokollieren wir (wer, was, wann), damit Entscheidungen nachvollziehbar bleiben (Art. 6 Abs. 1 lit. f
+              DSGVO). Das Kuratorium sieht keine IP-Adressen und keine E-Mail-Adressen von Besucherinnen und
+              Besuchern. Exporte enthalten Teilnehmende nur als laufende Nummer.
+            </p>
+
+            <h3>Ergebnisse</h3>
+            <p>
+              Ergebnisse veröffentlichen wir nur zusammengefasst als Stimmungsbild. Aufschlüsselungen, zum Beispiel
+              nach Anwohnerinnen und Anwohnern, zeigen wir erst ab zehn Personen.
+            </p>
+
+            <h3>E-Mails aus dem Forum</h3>
+            <p>
+              E-Mails schicken wir nur bei Konten: Bestätigungslink, Passwort zurücksetzen, Einladungen und Hinweise
+              zu deinen Vorschlägen. Kein Newsletter, keine Werbung, keine Messung von Öffnungen oder Klicks. Der
+              Versand läuft über die Server der STRATO GmbH.
+            </p>
+          </section>
+
+          <section id="speicherdauer" aria-labelledby="speicherdauer-h">
+            <h2 id="speicherdauer-h"><span>8</span> Wie lange wir speichern</h2>
+            <dl class="legal__dl">
+              <div><dt>Server-Protokolle</dt><dd>7 Tage</dd></div>
+              <div><dt>Kontakt- und Partneranfragen</dt><dd>bis zur Erledigung, höchstens 12 Monate</dd></div>
+              <div>
+                <dt>Stimmen und Kommentare</dt>
+                <dd>
+                  solange das Forum besteht. Sie sind Teil des öffentlichen Beteiligungsprozesses. Eigene Kommentare
+                  kannst du jederzeit löschen.
+                </dd>
+              </div>
+              <div>
+                <dt>Konto</dt>
+                <dd>
+                  bis du es löschst. Kommentare bleiben dann anonymisiert als „Gelöschtes Konto“ stehen, damit
+                  Gespräche lesbar bleiben.
+                </dd>
+              </div>
+              <div><dt>Unbestätigte Konten</dt><dd>30 Tage</dd></div>
+              <div><dt>Meldungen zu Kommentaren</dt><dd>180 Tage</dd></div>
+              <div>
+                <dt>Abgelaufene Sitzungen, Bestätigungslinks und Einladungen</dt>
+                <dd>automatisch nach Ablauf</dd>
+              </div>
+              <div><dt>Protokoll des Kuratoriums</dt><dd>2 Jahre</dd></div>
+            </dl>
+          </section>
+
+          <section id="empfaenger" aria-labelledby="empfaenger-h">
+            <h2 id="empfaenger-h"><span>9</span> Empfänger</h2>
+            <p>
+              Deine Daten erhalten nur unsere Auftragsverarbeiter: DEVDESIGN STUDIO (Entwicklung, Betrieb und
+              Wartung) und STRATO (Server und E-Mail-Versand). Wir verkaufen nichts und geben nichts für Werbung
+              weiter. Eine Übermittlung in Länder außerhalb der EU findet nicht statt.
+            </p>
+            <p>
+              Öffentlich sichtbar sind Beiträge, Kommentare mit dem Namen, den du gewählt hast, und zusammengefasste
+              Ergebnisse.
+            </p>
+          </section>
+
+          <section id="rechte" aria-labelledby="rechte-h">
+            <h2 id="rechte-h"><span>10</span> Deine Rechte</h2>
+            <p>
+              Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17),
+              Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Eine Einwilligung kannst
+              du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3).
+            </p>
+            <p class="legal__note">
+              <strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Verarbeitungen, die auf unserem berechtigten
+              Interesse beruhen, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit
+              widersprechen.
+            </p>
+            <p>
+              Mit Konto kannst du deine Daten selbst herunterladen und dein Konto löschen, unter „Konto → Meine
+              Daten“. Für alles andere schreib uns an <a href="mailto:wsf@werkstadtforum.de">wsf@werkstadtforum.de</a>.
+            </p>
+            <p>
+              Ohne Konto wissen wir nicht, wer du bist. Stimmen oder Kommentare können wir dir nur zuordnen, wenn du
+              uns die Teilnehmer-Kennung aus deinem Browser nennst (Art. 11 DSGVO).
+            </p>
+            <p>
+              Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner
+              Beauftragten für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin,
+              <a href="https://www.datenschutz-berlin.de" rel="noopener noreferrer" target="_blank"
+                >www.datenschutz-berlin.de<span class="visually-hidden"> (öffnet in neuem Tab)</span></a
+              >.
+            </p>
+          </section>
+
+          <section id="keine-automatisierung" aria-labelledby="keine-automatisierung-h">
+            <h2 id="keine-automatisierung-h"><span>11</span> Keine automatisierten Entscheidungen</h2>
+            <p>
+              Wir treffen keine automatisierten Entscheidungen und erstellen keine Profile im Sinne von Art. 22
+              DSGVO. Unser Wortfilter hält Kommentare nur zur Prüfung zurück. Entscheiden tut immer ein Mensch aus dem
+              Kuratorium.
+            </p>
+          </section>
+
+          <section id="aenderungen" aria-labelledby="aenderungen-h">
+            <h2 id="aenderungen-h"><span>12</span> Änderungen</h2>
+            <p>
+              Ändern sich Website oder Forum, passen wir diese Erklärung an. Es gilt die jeweils hier veröffentlichte
+              Fassung.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <SiteFooter />
 </Base>
-
-<style>
-  .legal {
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: clamp(2rem, 8vh, 4rem) var(--gutter);
-  }
-
-  .legal h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-  }
-
-  .legal p {
-    font-size: 1.05rem;
-    line-height: 1.5;
-  }
-
-  .legal a:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 3px;
-  }
-</style>

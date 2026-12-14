@@ -1,0 +1,187 @@
+---
+// „Was bisher daraus geworden ist.“ – Track Record für Partner: Gründung, Charta, Bezirksplanung.
+// Quellen: Charta City West 2040 (Online-Beteiligung mein.Berlin.de, 28.5.–31.7.2020);
+// Bezirksamt Charlottenburg-Wilmersdorf, Bereichsentwicklungsplanung City West (2025).
+import PillLink from "./PillLink.astro";
+
+const steps = [
+  {
+    year: "2019",
+    title: "Gegründet",
+    text: "Fünf Institutionen holen Politik, Verwaltung, Wirtschaft und Stadtgesellschaft der City West an einen Tisch.",
+  },
+  {
+    year: "2020",
+    title: "Charta City West 2040",
+    text: "Die Beteiligten einigen sich auf 79 Leitsätze. Im Sommer 2020 kann ganz Berlin sie online auf mein.Berlin.de kommentieren.",
+  },
+  {
+    year: "2025",
+    title: "Grundlage für den Bezirk",
+    text: "Das Bezirksamt Charlottenburg-Wilmersdorf nimmt die Leitsätze als Grundlage für die Bereichsentwicklungsplanung City West. Das WerkStadtForum begleitet sie im beratenden Gremium.",
+  },
+] as const;
+---
+
+<section class="bilanz" id="bilanz" aria-labelledby="bilanz-title">
+  <div class="bilanz__head">
+    <h2 class="bilanz__title" id="bilanz-title">Was bisher daraus geworden ist.</h2>
+    <p class="bilanz__lead">
+      Im WerkStadtForum wird nicht ins Leere verhandelt. Die Ergebnisse landen dort, wo über die City West entschieden
+      wird.
+    </p>
+  </div>
+
+  <ol class="bilanz__row">
+    {
+      steps.map((step, i) => (
+        <li class="bilanz__item" style={`--i: ${i}`}>
+          <p class="bilanz__year">
+            <span>{step.year}</span>
+          </p>
+          <h3 class="bilanz__item-title">{step.title}</h3>
+          <p class="bilanz__text">{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="bilanz__more">
+    <PillLink href="/charta" label="Zur Charta 2040" variant="on-beige" />
+  </div>
+</section>
+
+<style>
+  .bilanz {
+    --rule: rgb(27 74 20 / 0.2);
+    position: relative;
+    padding-inline: var(--gutter);
+    background: var(--beige);
+    color: var(--green);
+    scroll-margin-top: 4rem;
+  }
+
+  .bilanz__head {
+    max-width: 44rem;
+  }
+
+  .bilanz__title {
+    margin: 0;
+    font-size: clamp(2.3rem, 9.5vw, 4.25rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .bilanz__lead {
+    max-width: 36rem;
+    margin: 0.85rem 0 0;
+    color: var(--text);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  /* wie die Zahlen auf „Wer ist dabei?“: große Jahreszahlen, getrennt durch feine Linien */
+  .bilanz__row {
+    display: grid;
+    margin: clamp(1.75rem, 5vh, 2.75rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1.5px solid var(--rule);
+  }
+
+  .bilanz__item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.25rem, 3vh, 2rem) 0 clamp(1.5rem, 4vh, 2.5rem);
+    border-bottom: 1.5px solid var(--rule);
+  }
+
+  .bilanz__year {
+    margin: 0;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+    font-size: clamp(3.2rem, 9vw, 6.5rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.88;
+    letter-spacing: -0.065em;
+  }
+
+  .bilanz__year span {
+    display: block;
+  }
+
+  .bilanz__item-title {
+    margin: clamp(1rem, 2.5vh, 1.5rem) 0 0;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .bilanz__text {
+    max-width: 24rem;
+    margin: 0.55rem 0 0;
+    color: var(--text);
+    font-size: clamp(0.975rem, 1.1vw, 1.0625rem);
+    font-weight: 500;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .bilanz__more {
+    margin-top: clamp(1.5rem, 4vh, 2.25rem);
+  }
+
+  @media (min-width: 900px) {
+    .bilanz__row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bilanz__item {
+      padding-inline: clamp(1rem, 2vw, 2rem);
+      border-left: 1.5px solid var(--rule);
+    }
+
+    .bilanz__item:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  /* Jahreszahlen steigen aus ihrer Maske, Text blendet nach */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .bilanz__year span {
+        animation: bilanz-rise linear both;
+        animation-timeline: view();
+        animation-range: entry calc(10% + var(--i) * 8%) entry calc(65% + var(--i) * 8%);
+      }
+
+      .bilanz__item-title,
+      .bilanz__text {
+        animation: bilanz-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 15% entry 75%;
+      }
+    }
+  }
+
+  @keyframes bilanz-rise {
+    from {
+      transform: translate3d(0, 100%, 0);
+    }
+  }
+
+  @keyframes bilanz-fade {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.75rem, 0);
+    }
+  }
+</style>

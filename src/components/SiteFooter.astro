@@ -14,7 +14,6 @@ const groups = [
     id: "footer-stadt",
     title: "Stadt",
     links: [
-      { href: "/was-wird-gebaut", label: "Was wird gebaut?" },
       { href: "/charta", label: "Charta 2040" },
     ],
   },
@@ -26,17 +25,16 @@ const groups = [
       { href: "/mitmachen", label: "Mitmachen" },
     ],
   },
-  {
-    id: "footer-recht",
-    title: "Rechtliches",
-    links: [
-      { href: "/forenregeln", label: "Forenregeln" },
-      { href: "/nutzungsbedingungen", label: "Nutzungsbedingungen" },
-      { href: "/datenschutz", label: "Datenschutz" },
-      { href: "/impressum", label: "Impressum" },
-      { href: "/impressum#barrierefreiheit", label: "Barrierefreiheit" },
-    ],
-  },
+];
+
+/* Rechtliches: Desktop klein in der Meta-Zeile (sonst überdeckt die Spalte den Schriftzug),
+   mobil als eigene Spalte oben bei den anderen Gruppen */
+const legalLinks = [
+  { href: "/forenregeln", label: "Forenregeln" },
+  { href: "/nutzungsbedingungen", label: "Nutzungsbedingungen" },
+  { href: "/datenschutz", label: "Datenschutz" },
+  { href: "/impressum", label: "Impressum" },
+  { href: "/impressum#barrierefreiheit", label: "Barrierefreiheit" },
 ];
 
 const socials = [
@@ -101,6 +99,18 @@ const socials = [
             </li>
           ))
         }
+        <li class="site-footer__col--legal">
+          <p class="site-footer__label" id="footer-recht">Rechtliches</p>
+          <ul aria-labelledby="footer-recht">
+            {
+              legalLinks.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
       </ul>
     </nav>
 
@@ -110,6 +120,17 @@ const socials = [
       </div>
       <div class="site-footer__meta">
         <p>© 2026 WerkStadtForum</p>
+        <nav class="site-footer__legal" aria-label="Rechtliches">
+          <ul>
+            {
+              legalLinks.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
         <p class="site-footer__credit">von DEVDESIGN</p>
       </div>
     </div>
@@ -132,7 +153,9 @@ const socials = [
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    overflow-x: clip;
+    /* clip statt hidden/auto: overflow-x allein würde overflow-y zu auto machen
+       und position:sticky an .page-sheet statt ans Viewport binden (Ruckeln mit Lenis). */
+    overflow: clip;
     margin-bottom: calc(var(--footer-reveal) - var(--footer-overlap));
     background: var(--beige);
     border-bottom-left-radius: clamp(2.75rem, 6vw, 4.75rem);
@@ -156,12 +179,6 @@ const socials = [
 
   /* Mobil: Footer fixed, wird nur durch Scroll aufgedeckt (reines CSS, kein Parallax-JS) */
   @media (max-width: 719px) {
-    :global(.page-sheet) {
-      margin-bottom: calc(var(--footer-reveal) - var(--footer-overlap));
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-    }
-
     .site-footer {
       position: fixed;
       z-index: 0;
@@ -224,7 +241,7 @@ const socials = [
 
   .site-footer__cols {
     display: grid;
-    grid-template-columns: repeat(4, max-content);
+    grid-template-columns: repeat(3, max-content);
     justify-content: space-between;
     gap: clamp(1.25rem, 3vw, 2.5rem);
     margin: 0;
@@ -288,8 +305,10 @@ const socials = [
     min-height: 0;
   }
 
+  /* Schriftzug schrumpft bei wenig Höhe, statt unter die Linkspalten zu laufen */
   .site-footer__mark-slot {
     display: flex;
+    flex: 0 1 auto;
     align-items: flex-end;
     min-height: 0;
   }
@@ -298,6 +317,7 @@ const socials = [
     display: block;
     width: 100%;
     height: auto;
+    max-height: 100%;
     object-fit: contain;
     object-position: left bottom;
   }
@@ -318,30 +338,78 @@ const socials = [
     white-space: nowrap;
   }
 
+  .site-footer__col--legal {
+    display: none;
+  }
+
+  .site-footer__legal ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem clamp(0.9rem, 1.6vw, 1.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    color: rgb(245 241 228 / 0.88);
+  }
+
+  .site-footer__legal a:hover,
+  .site-footer__legal a:focus-visible {
+    color: var(--beige);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
   .site-footer__credit {
     font-weight: 800;
     letter-spacing: 0.04em;
   }
 
+  /* Mobil: Navigation oben, Schriftzug unten über die volle Breite, Tippflächen ≥ 40 px,
+     „Rechtliches“ als eigener Punkt über die ganze Breite mit umbrechenden Links */
   @media (max-width: 719px) {
     :global(:root) {
-      --footer-reveal: clamp(32rem, 92svh, 46rem);
+      --footer-reveal: clamp(34rem, 92svh, 46rem);
+    }
+
+    .site-footer__content {
+      justify-content: flex-start;
+      gap: 1.25rem;
+    }
+
+    .site-footer__bottom {
+      margin-top: auto;
+    }
+
+    .site-footer__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
     }
 
     .site-footer__cols {
       grid-template-columns: 1fr 1fr;
       justify-content: start;
-      gap: 1.15rem 1.5rem;
+      gap: 1.1rem 1.25rem;
     }
 
     .site-footer__label {
-      margin-bottom: 0.2rem;
-      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+      color: rgb(245 241 228 / 0.7);
+      font-size: 0.8125rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
 
     .site-footer__cols a {
-      min-height: 2rem;
-      font-size: 0.9rem;
+      min-height: 2.5rem;
+      font-size: 1.0625rem;
     }
 
     .site-footer__social a {
@@ -349,8 +417,59 @@ const socials = [
       height: 44px;
     }
 
+    .site-footer__col--legal {
+      display: block;
+      grid-column: 1 / -1;
+      padding-top: 1rem;
+      border-top: 1px solid rgb(245 241 228 / 0.18);
+    }
+
+    .site-footer__col--legal ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: 1.1rem;
+    }
+
+    .site-footer__col--legal a {
+      min-height: 2.25rem;
+      font-size: 0.9375rem;
+    }
+
     .site-footer__mark {
-      max-height: 4.25rem;
+      width: 100%;
+      max-height: none;
+    }
+
+    .site-footer__legal {
+      display: none;
+    }
+  }
+
+  /* Kleine Handys: etwas kompakter, damit alles in die Aufdeck-Höhe passt */
+  @media (max-width: 719px) and (max-height: 720px) {
+    .site-footer__content {
+      gap: 0.85rem;
+    }
+
+    .site-footer__nav {
+      gap: 0.85rem;
+    }
+
+    .site-footer__cols {
+      row-gap: 0.75rem;
+    }
+
+    .site-footer__cols a {
+      min-height: 2.15rem;
+      font-size: 1rem;
+    }
+
+    .site-footer__col--legal {
+      padding-top: 0.75rem;
+    }
+
+    .site-footer__col--legal a {
+      min-height: 2rem;
     }
   }
 

@@ -1,38 +1,134 @@
 ---
 import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/legal.css";
+
+const title = "Impressum – WerkStadtForum";
+const description =
+  "Impressum des WerkStadtForums, ein Projekt der City-Dienst GmbH, Tauentzienstraße 11, 10789 Berlin. Mit Erklärung zur Barrierefreiheit.";
+
+const toc = [
+  { id: "anbieter", label: "Anbieter" },
+  { id: "kontakt", label: "Kontakt" },
+  { id: "verantwortlich", label: "Verantwortlich für den Inhalt" },
+  { id: "forum", label: "Online-Forum" },
+  { id: "bilder", label: "Bildnachweise" },
+  { id: "umsetzung", label: "Gestaltung und Umsetzung" },
+  { id: "streit", label: "Verbraucherstreitbeilegung" },
+  { id: "barrierefreiheit", label: "Barrierefreiheit" },
+];
 ---
 
-<Base
-  title="Impressum – WerkStadtForum"
-  description="Hinweis zum Impressum des WerkStadtForums. Der vollständige Text folgt."
->
-  <main class="legal">
-    <h1>Impressum</h1>
-    <p>Das Impressum steht noch nicht. Dieser Hinweis ist ein Platzhalter.</p>
-    <p><a href="/">Zur Startseite</a></p>
-  </main>
+<Base title={title} description={description}>
+  <Nav />
+  <div class="page-sheet">
+    <main class="legal">
+      <header class="legal__head">
+        <h1 class="legal__title">Impressum</h1>
+        <p class="legal__stand">Angaben nach § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Medienstaatsvertrag (MStV).</p>
+      </header>
+
+      <div class="legal__layout">
+        <nav class="legal__toc" aria-label="Inhalt">
+          <p class="legal__toc-label">Inhalt</p>
+          <ol>
+            {
+              toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <div class="legal__body">
+          <section id="anbieter" aria-labelledby="anbieter-h">
+            <h2 id="anbieter-h"><span>1</span> Anbieter</h2>
+            <address>
+              WerkStadtForum<br />
+              ein Projekt der City-Dienst Gesellschaft für PR, Planen, Parken, Werben mbH<br />
+              Tauentzienstraße 11<br />
+              10789 Berlin
+            </address>
+            <p>Vertreten durch die Geschäftsführer Gerd-Peter Huber und Dipl.-Kfm. Peter Ristau</p>
+            <p>Handelsregister: HRB 19753 B, Amtsgericht Charlottenburg</p>
+          </section>
+
+          <section id="kontakt" aria-labelledby="kontakt-h">
+            <h2 id="kontakt-h"><span>2</span> Kontakt</h2>
+            <p>
+              Telefon: <a href="tel:+493028860684">+49 30 2886 0684</a><br />
+              E-Mail: <a href="mailto:wsf@werkstadtforum.de">wsf@werkstadtforum.de</a>
+            </p>
+          </section>
+
+          <section id="verantwortlich" aria-labelledby="verantwortlich-h">
+            <h2 id="verantwortlich-h"><span>3</span> Verantwortlich für den Inhalt</h2>
+            <p>Andreas Schulten und Wolf Uwe Rilke, Anschrift wie oben (§ 18 Abs. 2 MStV)</p>
+          </section>
+
+          <section id="forum" aria-labelledby="forum-h">
+            <h2 id="forum-h"><span>4</span> Online-Forum</h2>
+            <p>
+              Für das Online-Forum unter <a href="https://forum.werkstadtforum.de">forum.werkstadtforum.de</a> gelten
+              zusätzlich die <a href="/forenregeln">Forenregeln</a> und die
+              <a href="/nutzungsbedingungen">Nutzungsbedingungen</a>. Kommentare geben
+              die Meinung der jeweiligen Verfasserinnen und Verfasser wieder, nicht die des WerkStadtForums.
+            </p>
+          </section>
+
+          <section id="bilder" aria-labelledby="bilder-h">
+            <h2 id="bilder-h"><span>5</span> Bildnachweise</h2>
+            <p>Illustrationen: WerkStadtForum. Fotos: Pexels.</p>
+          </section>
+
+          <section id="umsetzung" aria-labelledby="umsetzung-h">
+            <h2 id="umsetzung-h"><span>6</span> Gestaltung und Umsetzung</h2>
+            <p>DEVDESIGN STUDIO, Charlottenburger Straße 110A, 13086 Berlin</p>
+          </section>
+
+
+          <section id="streit" aria-labelledby="streit-h">
+            <h2 id="streit-h"><span>7</span> Verbraucherstreitbeilegung</h2>
+            <p>
+              Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
+              Verbraucherschlichtungsstelle teilzunehmen.
+            </p>
+          </section>
+
+          <section id="barrierefreiheit" aria-labelledby="barrierefreiheit-h">
+            <h2 id="barrierefreiheit-h"><span>8</span> Barrierefreiheit</h2>
+            <p>
+              Diese Website soll für alle funktionieren: mit Maus, Tastatur, Screenreader oder Handy. Wir orientieren uns
+              an den Web Content Accessibility Guidelines (WCAG) 2.2, Stufe AA.
+            </p>
+
+            <h3>Das haben wir umgesetzt</h3>
+            <ul>
+              <li>Saubere Seitenstruktur mit echten Überschriften, Listen und Sprungmarken, damit Screenreader die Seiten gut vorlesen.</li>
+              <li>Alle Menüs, Akkordeons und Schritte lassen sich mit der Tastatur bedienen, mit sichtbarem Fokus. Das Menü schließt mit der Escape-Taste.</li>
+              <li>Fotos haben Alternativtexte. Rein dekorative Grafiken werden von Screenreadern übersprungen.</li>
+              <li>Hohe Kontraste, große Schrift und keine Information, die nur über Farbe vermittelt wird.</li>
+              <li>Animationen und weiches Scrollen werden abgeschaltet, wenn dein Gerät „Bewegung reduzieren“ meldet.</li>
+              <li>Im Hochkontrastmodus von Windows bleiben Rahmen und Schaltflächen erkennbar.</li>
+              <li>Die Seiten funktionieren auf kleinen Bildschirmen ohne seitliches Scrollen und lassen sich vergrößern.</li>
+              <li>Schriften und Bilder kommen von unserem eigenen Server, ohne Captchas oder eingebettete Fremdinhalte.</li>
+            </ul>
+
+
+            <h3>Barriere gefunden?</h3>
+            <p>
+              Schreib uns an <a href="mailto:wsf@werkstadtforum.de">wsf@werkstadtforum.de</a> oder ruf an unter
+              <a href="tel:+493028860684">+49 30 2886 0684</a>. Wir antworten innerhalb von zwei Wochen und beheben,
+              was wir können.
+            </p>
+            <p class="legal__meta">Stand: Oktober 2026</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <SiteFooter />
 </Base>
-
-<style>
-  .legal {
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: clamp(2rem, 8vh, 4rem) var(--gutter);
-  }
-
-  .legal h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-  }
-
-  .legal p {
-    font-size: 1.05rem;
-    line-height: 1.5;
-  }
-
-  .legal a:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 3px;
-  }
-</style>

@@ -14,15 +14,23 @@ const faqs = [
   },
   {
     q: "Bringt das überhaupt was?",
-    a: "Ja. Was im Forum diskutiert wird, landet bei den Foren vor Ort. Entscheiden muss am Ende die Politik.",
+    a: "Ja. Was im Forum diskutiert wird, landet bei den Foren vor Ort. Unter jedem abgeschlossenen Beitrag schreibt das Kuratorium, was es daraus mitnimmt. Entscheiden muss am Ende die Politik.",
   },
   {
     q: "Wer schreibt die Beiträge im Forum?",
-    a: "Das Kuratorium. Du stimmst ab und kommentierst.",
+    a: "Das Kuratorium. Mit einem kostenlosen Konto kannst du auch eigene Vorschläge einreichen.",
   },
   {
     q: "Kann ich anonym mitmachen?",
-    a: "Ja. In deinem Konto stellst du ein, ob dein Name erscheint.",
+    a: "Ja. Du entscheidest bei jedem Kommentar, ob dein Name erscheint.",
+  },
+  {
+    q: "Werden hier Investorenpläne durchgewunken?",
+    a: "Nein. Investoren sitzen mit am Tisch, genauso wie Politik, Verwaltung und Nachbarschaft. Wir vertreten keine Seite. Das Ziel ist ein Konsens, den alle mittragen, nicht die Zustimmung zu fertigen Plänen.",
+  },
+  {
+    q: "Ist schon alles geplant?",
+    a: "Nein. Es gibt Planungen, etwa die Entwicklungsplanung des Bezirks. Vieles ist aber offen, und genau darüber sprechen wir, bevor entschieden wird.",
   },
 ] as const;
 ---
@@ -97,7 +105,7 @@ const faqs = [
   /* Kein z-index auf der Section: die Brückenlinie (z 1) darf hier malen,
      die Figur (z 3) liegt über der Linie. Keine Stacking-Context-Erzeuger. */
   .kurz-gefragt {
-    --disc: #5aaf72;
+    --disc: #b4e69a;
     --card: #ede8db;
     --line: rgb(27 74 20 / 0.28);
     --num-w: 2.1rem;

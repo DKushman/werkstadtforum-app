@@ -1,0 +1,130 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/legal.css";
+
+const title = "Nutzungsbedingungen – WerkStadtForum";
+const description =
+  "Die Nutzungsbedingungen für das Online-Forum des WerkStadtForums – in klarer Sprache.";
+
+const toc = [
+  { id: "geltung", label: "Geltung" },
+  { id: "teilnahme", label: "Teilnahme" },
+  { id: "konto", label: "Konto" },
+  { id: "inhalte", label: "Deine Inhalte" },
+  { id: "nutzungsrechte", label: "Nutzungsrechte" },
+  { id: "moderation", label: "Moderation und Sperren" },
+  { id: "verfuegbarkeit", label: "Verfügbarkeit" },
+  { id: "haftung", label: "Haftung" },
+  { id: "kuendigung", label: "Kündigung" },
+  { id: "schluss", label: "Schluss" },
+];
+---
+
+<Base title={title} description={description}>
+  <Nav />
+  <div class="page-sheet">
+    <main class="legal">
+      <header class="legal__head">
+        <h1 class="legal__title">Nutzungsbedingungen</h1>
+        <p class="legal__stand">Stand: Oktober 2026</p>
+        <p class="legal__summary">Die Spielregeln für das Online-Forum. <strong>In klarer Sprache</strong>, damit du weißt, worauf du dich einlässt.</p>
+      </header>
+
+      <div class="legal__layout">
+        <nav class="legal__toc" aria-label="Inhalt">
+          <p class="legal__toc-label">Inhalt</p>
+          <ol>
+            {
+              toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <div class="legal__body">
+          <section id="geltung" aria-labelledby="geltung-h">
+            <h2 id="geltung-h"><span>1</span> Geltung</h2>
+            <p>
+              Diese Bedingungen gelten für das Online-Forum des WerkStadtForums unter <a href="https://forum.werkstadtforum.de">forum.werkstadtforum.de</a>. Anbieter ist die City-Dienst Gesellschaft für PR, Planen, Parken, Werben mbH, Tauentzienstraße 11, 10789 Berlin („wir“). Die Nutzung ist kostenlos.
+            </p>
+          </section>
+
+          <section id="teilnahme" aria-labelledby="teilnahme-h">
+            <h2 id="teilnahme-h"><span>2</span> Teilnahme</h2>
+            <p>
+              Lesen, abstimmen und kommentieren kann jede Person ab 16 Jahren, auch ohne Konto. Mit dem ersten Kommentar oder der ersten Stimme erkennst du diese Bedingungen und die <a href="/forenregeln">Forenregeln</a> an. Pro Frage zählt eine Stimme. Automatisierte Abgaben (Bots, Skripte) sind nicht erlaubt.
+            </p>
+            <p>
+              Die Foren vor Ort sind Treffen auf Einladung für Entscheiderinnen und Entscheider. Das Online-Forum steht dagegen allen offen.
+            </p>
+          </section>
+
+          <section id="konto" aria-labelledby="konto-h">
+            <h2 id="konto-h"><span>3</span> Konto</h2>
+            <p>
+              Mit einem kostenlosen Konto kannst du eigene Vorschläge einreichen. Deine Angaben müssen zutreffen, die E-Mail-Adresse muss dir gehören. Halte dein Passwort geheim. Ein Konto pro Person. Partner- und Kuratoriumskonten vergeben wir nur auf Einladung.
+            </p>
+          </section>
+
+          <section id="inhalte" aria-labelledby="inhalte-h">
+            <h2 id="inhalte-h"><span>4</span> Deine Inhalte</h2>
+            <p>
+              Für deine Kommentare und Vorschläge bist du selbst verantwortlich. Sie dürfen nicht gegen Gesetze, Rechte Dritter oder die <a href="/forenregeln">Forenregeln</a> verstoßen. Kommentare kannst du jederzeit selbst löschen und innerhalb von 15 Minuten bearbeiten.
+            </p>
+            <p>
+              Vorschläge veröffentlicht das Kuratorium nach eigener Prüfung. Einen Anspruch auf Veröffentlichung gibt es nicht. Das Kuratorium darf Vorschläge redaktionell kürzen oder um Überarbeitung bitten.
+            </p>
+          </section>
+
+          <section id="nutzungsrechte" aria-labelledby="nutzungsrechte-h">
+            <h2 id="nutzungsrechte-h"><span>5</span> Nutzungsrechte</h2>
+            <p>
+              Du räumst uns das einfache, unentgeltliche und räumlich unbeschränkte Recht ein, deine Inhalte im Forum zu zeigen und für die Arbeit des WerkStadtForums auszuwerten – auch zusammengefasst in Berichten und in den Foren vor Ort. Wörtliche Zitate außerhalb des Forums nutzen wir nur ohne deinen Namen oder mit deiner Zustimmung. Das Recht endet, wenn du einen Inhalt löschst. Bereits erstellte Berichte bleiben davon unberührt.
+            </p>
+          </section>
+
+          <section id="moderation" aria-labelledby="moderation-h">
+            <h2 id="moderation-h"><span>6</span> Moderation und Sperren</h2>
+            <p>
+              Wir dürfen Inhalte ausblenden oder entfernen, die gegen diese Bedingungen oder die Forenregeln verstoßen, und Konten oder Teilnehmer-Kennungen zeitweise oder dauerhaft sperren. Wir handeln dabei sorgfältig, objektiv und verhältnismäßig und begründen Entscheidungen auf Nachfrage. Einwände nehmen wir unter <a href="mailto:wsf@werkstadtforum.de">wsf@werkstadtforum.de</a> entgegen.
+            </p>
+          </section>
+
+          <section id="verfuegbarkeit" aria-labelledby="verfuegbarkeit-h">
+            <h2 id="verfuegbarkeit-h"><span>7</span> Verfügbarkeit</h2>
+            <p>
+              Wir bemühen uns um einen störungsfreien Betrieb, schulden ihn aber nicht. Wir dürfen Funktionen ändern, Beiträge schließen und das Forum mit angemessener Ankündigung einstellen.
+            </p>
+          </section>
+
+          <section id="haftung" aria-labelledby="haftung-h">
+            <h2 id="haftung-h"><span>8</span> Haftung</h2>
+            <p>
+              Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leichter Fahrlässigkeit haften wir nur für die Verletzung wesentlicher Pflichten und begrenzt auf den typischen, vorhersehbaren Schaden. Für Inhalte von Nutzerinnen und Nutzern haften wir nach den gesetzlichen Regeln für Hosting-Diensteanbieter.
+            </p>
+          </section>
+
+          <section id="kuendigung" aria-labelledby="kuendigung-h">
+            <h2 id="kuendigung-h"><span>9</span> Kündigung</h2>
+            <p>
+              Dein Konto kannst du jederzeit im Forum unter „Konto → Meine Daten“ löschen. Bei schweren Verstößen können wir die Nutzung fristlos beenden.
+            </p>
+          </section>
+
+          <section id="schluss" aria-labelledby="schluss-h">
+            <h2 id="schluss-h"><span>10</span> Schluss</h2>
+            <p>
+              Es gilt deutsches Recht. Ändern wir diese Bedingungen, informieren wir Kontoinhaberinnen und -inhaber vorab per E-Mail. Wie wir mit deinen Daten umgehen, steht in der <a href="/datenschutz">Datenschutzerklärung</a>.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <SiteFooter />
+</Base>

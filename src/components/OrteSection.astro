@@ -18,77 +18,90 @@ type Place = {
   progress?: string;
   note?: string;
   cta: string;
-  chartaLink?: boolean;
+  /** Themen-ID im Forum */
+  forum: string;
+  /** Sprungziel auf der Charta-Seite */
+  chartaLink?: string;
   img: ImageMetadata;
   alt: string;
 };
 
+// Themen statt Orte: Die Bilder zeigen Orte der City West, dienen aber nur als Gestaltung.
+// „Was die Charta empfiehlt“ stammt aus der Charta 2040 (Ziel-Nummer in Klammern im Kommentar).
 const places: Place[] = [
   {
-    id: "ort-breitscheidplatz",
-    title: "Breitscheidplatz",
-    teaser: "Das Herz der City West soll wieder ein Ort zum Bleiben werden.",
-    sub: "Das Herz der City West.",
-    here: "Der Platz an der Gedächtniskirche, wo Ku’damm, Tauentzienstraße und Budapester Straße aufeinandertreffen. Viele laufen nur durch. Kaum jemand bleibt.",
-    planned: [
-      "Die Charta macht den Breitscheidplatz zum Mittelpunkt der City West.",
-      "Drei neue Projekte sollen rund um den Platz entstehen, mit Wohnungen und Kultur, damit hier auch abends Leben ist.",
-      "Die Gedächtniskirche soll wieder im Mittelpunkt stehen.",
+    id: "thema-klima",
+    title: "Klimagerechter Umbau",
+    teaser: "Wie wird die City West klimaneutral und hitzefest?",
+    sub: "Klima & Grün",
+    here: "Hitze, Starkregen, Energie: Bestehende Gebäude und neue Projekte müssen klimagerecht werden. Das braucht Investitionen in Gebäude und Infrastruktur, und eine Einigung darüber, wer was trägt.",
+    planned: [],
+    facts: [
+      { value: "2040", text: "soll die City West klimaneutral sein, neue Gebäude ab sofort." }, // Ziel 14
+      { value: "80 %", text: "der Dachflächen sollen intensiv begrünt werden, dazu 20 % der Fassaden." }, // Ziel 20
+      { value: "20 %", text: "ihres Strombedarfs sollen Neubauten selbst erzeugen." }, // Ziel 15
     ],
-    progress:
-      "Es gibt einen ersten Entwurf, einen Rahmenplan. Er soll die Grundlage für einen Bebauungsplan sein.",
-    note: "Bebauungsplan = Plan, der rechtlich festlegt, was wo gebaut werden darf.",
-    cta: "Hochhäuser am Breitscheidplatz: Wie hoch ist zu hoch?",
-    chartaLink: true,
+    progress: "Offen. Die Charta gibt die Richtung vor, wie sie umgesetzt wird, wird verhandelt.",
+    cta: "Wer zahlt den klimagerechten Umbau?",
+    forum: "klima",
+    chartaLink: "klima",
     img: breitscheidplatz,
     alt: "Kaiser-Wilhelm-Gedächtniskirche am Breitscheidplatz zwischen Hochhäusern",
   },
   {
-    id: "ort-hardenbergplatz",
-    title: "Hardenbergplatz",
-    teaser: "Vom Busparkplatz zum Eingangstor der City West.",
-    sub: "Das Eingangstor zur City West.",
-    here: "Der Platz vor dem Bahnhof Zoo, heute vor allem Busse, Taxis und Durchgangsverkehr. Für viele der erste Eindruck der City West.",
-    planned: [
-      "Der Platz wird umgebaut zum Entrée der City West.",
-      "Hier soll ein zentraler Umschlagplatz für Waren und Verkehr entstehen.",
-      "Lieferungen werden unter der Erde verteilt statt mit Lkw durch die Straßen.",
-    ],
-    cta: "Was soll man sehen, wenn man am Zoo aus dem Bahnhof kommt?",
-    img: hardenbergplatz,
-    alt: "Kreuzung am Hardenbergplatz mit Zoo Palast und Bikini Berlin von oben",
-  },
-  {
-    id: "ort-kudamm",
-    title: "Ku’damm und Kantstraße",
-    teaser: "Weniger Autos, mehr Busse, mehr Platz für alle.",
-    sub: "Die Lebensadern der City West.",
-    here: "Die bekanntesten Straßen der City West: Läden, Kinos, Theater, Cafés. Und sehr viel Verkehr.",
+    id: "thema-mobilitaet",
+    title: "Verkehr und Mobilität",
+    teaser: "Wie viel Verkehr verträgt die Innenstadt?",
+    sub: "Mobilität",
+    here: "Wie Menschen und Waren künftig in die City West kommen, betrifft Handel, Anwohner und Besucher gleichermaßen. Hier liegen die Interessen besonders weit auseinander.",
     planned: [],
     facts: [
-      { value: "alle 3 Minuten", text: "soll werktags tagsüber ein Bus auf Ku’damm und Kantstraße fahren." },
-      {
-        value: "40 %",
-        text: "weniger Autoverkehr in der City West. Dafür schlägt die Charta eine Gebühr für Autos vor, die in die City West fahren (City-Maut).",
-      },
-      { value: "1 Kulturmeile", text: "Die Theater, Kinos und Galerien am Ku’damm sollen gestärkt und ergänzt werden." },
+      { value: "alle 3 Minuten", text: "sollen werktags tagsüber Busse auf den wichtigen Strecken fahren." }, // Ziel 3
+      { value: "40 %", text: "weniger Autoverkehr, gesteuert über eine dynamische City-Maut." }, // Ziel 2
+      { value: "30.000", text: "Fahrrad-Stellplätze an zentralen Orten und Knoten des ÖPNV." }, // Ziel 5
     ],
-    cta: "Ku’damm ohne Autos: Traum oder Albtraum?",
+    progress: "Offen. Vorschläge wie die City-Maut sind umstritten und brauchen einen Konsens.",
+    cta: "Wie viel Verkehr verträgt die City West?",
+    forum: "mobilitaet",
+    chartaLink: "mobilitaet",
     img: kudamm,
     alt: "Straßenszene am Europa-Center mit Verkehr und Passanten",
   },
   {
-    id: "ort-messe-icc",
-    title: "Messe / ICC",
-    teaser: "Ein neues Stück Stadt für Forschung und Wohnen.",
-    sub: "Ein neues Stück Stadt.",
-    here: "Das Messegelände und das ICC, das große silberne Kongresszentrum, das seit Jahren leer steht.",
-    planned: [
-      "Ein neuer Standort für Wissenschaft und Forschung.",
-      "Ein neuer Stadtteil mit Wohnungen.",
-      "Ein Umschlagplatz für Waren, der die Innenstadt vom Lieferverkehr entlastet.",
+    id: "thema-wohnen",
+    title: "Wohnen und Zusammenleben",
+    teaser: "Mehr Wohnungen, aber für wen?",
+    sub: "Wohnen",
+    here: "Die City West ist begehrt und teuer. Neue Wohnungen sollen entstehen, ohne dass die gewachsene Mischung verloren geht.",
+    planned: [],
+    facts: [
+      { value: "20.000", text: "neue Wohnungen bis 2040, rund 1.000 pro Jahr." }, // Ziel 43
+      { value: "6 %", text: "der Wohnungen sollen mindestens mietpreisgebunden bleiben." }, // Ziel 45
+      { value: "80 %", text: "sollen klassische, unmöblierte Mietwohnungen bleiben." }, // Ziel 47
     ],
-    cta: "Was soll aus dem ICC werden?",
+    progress: "Offen. Wie viel Wohnen wo entsteht, ist Teil der Verhandlungen.",
+    cta: "Wie viel Wohnen braucht die City West?",
+    forum: "wohnen",
+    chartaLink: "wohnen",
+    img: hardenbergplatz,
+    alt: "Kreuzung am Hardenbergplatz mit Zoo Palast und Bikini Berlin von oben",
+  },
+  {
+    id: "thema-staedtebau",
+    title: "Städtebau und Hochhäuser",
+    teaser: "Wie hoch, wie dicht, wie schön?",
+    sub: "Städtebau",
+    here: "Die City West soll dichter werden, ohne ihren Charakter zu verlieren. Wie hoch gebaut wird und wie Plätze aussehen, betrifft alle, die hier investieren, arbeiten und leben.",
+    planned: [],
+    facts: [
+      { value: "In die Höhe", text: "statt in die Fläche: Grün- und Freiflächen sollen erhalten bleiben." }, // Ziel 71
+      { value: "Stadtplätze", text: "sollen gestärkt werden und neue entstehen." }, // Ziel 73
+      { value: "IBA Hochhaus", text: "als Modell, wie Hochhäuser die Ziele der Charta umsetzen." }, // Ziel 78
+    ],
+    progress: "Offen. Die Charta macht Vorschläge, beschlossen ist nichts.",
+    cta: "Hochhäuser in der City West: Wie hoch ist zu hoch?",
+    forum: "staedtebau",
+    chartaLink: "staedtebau",
     img: messeIcc,
     alt: "Funkturm und Messehallen vor der Berliner Skyline",
   },
@@ -98,12 +111,12 @@ const places: Place[] = [
 <section class="rise-sheet orte" slot="sheet" id="orte" aria-labelledby="orte-title">
   <div class="orte__content">
     <div class="orte__head">
-      <h2 class="orte__title" id="orte-title">Vier Orte. Viel vor.</h2>
-      <p class="orte__lead">An diesen Orten entscheidet sich, wie die City West in Zukunft aussieht.</p>
+      <h2 class="orte__title" id="orte-title">Vier Themen. Viele Interessen.</h2>
+      <p class="orte__lead">Hier treffen die Interessen von Investoren, Verwaltung, Handel und Nachbarschaft aufeinander.</p>
     </div>
 
     <!-- Übersicht: Standort-Pins, große H3 als Anker zu den Karten -->
-    <ol class="orte__index" aria-label="Orte">
+    <ol class="orte__index" aria-label="Themen">
       {
         places.map((place, index) => (
           <li class="orte__index-item" style={`--i: ${index}`}>
@@ -176,10 +189,10 @@ const places: Place[] = [
                 <div class="orte__panel-body" id={`${place.id}-body`} data-panel-body data-lenis-prevent>
                   <div class="orte__cols">
                     <dl class="orte__facts">
-                      <dt>Was ist hier?</dt>
+                      <dt>Worum geht es?</dt>
                       <dd>{place.here}</dd>
 
-                      <dt>Was ist geplant?</dt>
+                      <dt>Was die Charta empfiehlt</dt>
                       <dd>
                         {place.facts ? (
                           <ul class="orte__numbers">
@@ -202,25 +215,19 @@ const places: Place[] = [
 
                     <div class="orte__side">
                       <dl class="orte__facts">
-                        <dt>Wie weit ist es?</dt>
+                        <dt>Stand der Dinge</dt>
                         <dd>
                           {place.progress ? <p>{place.progress}</p> : null}
                           {place.note ? <p class="orte__note">{place.note}</p> : null}
-                          <span class="orte__placeholder">[Aktueller Stand]</span>
-                        </dd>
-
-                        <dt>Projekte vor Ort</dt>
-                        <dd>
-                          <span class="orte__placeholder">[Platzhalter]</span>
                         </dd>
                       </dl>
 
                       <div class="orte__actions">
-                        <a class="cta orte__cta" href={`/forum?ort=${place.id.replace("ort-", "")}`}>
+                        <a class="cta orte__cta" href={`/forum?thema=${place.forum}`}>
                           <span class="orte__cta-label">Mitreden:</span> {place.cta}
                         </a>
                         {place.chartaLink ? (
-                          <a class="orte__textlink" href="/charta">
+                          <a class="orte__textlink" href={`/charta#${place.chartaLink}`}>
                             Das sagt die Charta
                           </a>
                         ) : null}

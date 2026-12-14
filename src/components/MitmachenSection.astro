@@ -1,38 +1,47 @@
 ---
 import { Image } from "astro:assets";
-import hero from "../assets/mitmachen/hero.jpg";
-import logoBezirk from "../assets/logos/web/bezirk.png";
-import logoAgCity from "../assets/logos/web/ag-city.png";
-import logoIhk from "../assets/logos/web/ihk-berlin.png";
-import logoVbki from "../assets/logos/web/vbki.png";
-import logoWerkbund from "../assets/logos/web/werkbund-berlin.png";
+import mitreden from "../assets/mitmachen/mitreden.jpg";
+// Pexels #3824740 (Darya Sannikova): Breitscheidplatz mit Gedächtniskirche
+import berlin from "../assets/mitmachen/berlin.jpg";
+// Einfarbig aus public/logos-svg (scripts/prepare-logos.ts)
+import logoBezirk from "../assets/sponsors/bezirksamt.svg";
+import logoAgCity from "../assets/sponsors/agcity.svg";
+import logoIhk from "../assets/sponsors/ihkberlin.svg";
+import logoVbki from "../assets/sponsors/vbki.svg";
+import logoWerkbund from "../assets/sponsors/werkbundberlin.svg";
 
 const partners = [
-  { src: logoBezirk, alt: "Bezirksamt Charlottenburg-Wilmersdorf" },
-  { src: logoAgCity, alt: "AG City" },
-  { src: logoIhk, alt: "IHK Berlin" },
-  { src: logoVbki, alt: "VBKI" },
-  { src: logoWerkbund, alt: "Werkbund Berlin" },
+  { src: logoBezirk, alt: "Bezirksamt Charlottenburg-Wilmersdorf", href: "https://www.berlin.de/ba-charlottenburg-wilmersdorf/" },
+  { src: logoAgCity, alt: "AG City", href: "https://agcity.de/" },
+  { src: logoIhk, alt: "IHK Berlin", href: "https://www.ihk.de/berlin" },
+  { src: logoVbki, alt: "VBKI", href: "https://vbki.de/" },
+  { src: logoWerkbund, alt: "Werkbund Berlin", href: "https://werkbund-berlin.de/" },
 ];
 
 const ways = [
   {
     title: "Red mit.",
-    text: "Lesen ohne Anmeldung. Mitreden mit kurzer Anmeldung per E-Mail, auf Wunsch anonym.",
+    text: "Lesen, abstimmen, kommentieren – ohne Anmeldung. Mit Namen oder anonym.",
     href: "#forum",
     cta: "Zum Forum",
     variant: "forum" as const,
     tone: "purple" as const,
-    focus: "50% 45%",
+    img: mitreden,
+    widths: [400, 630],
+    focus: "50% 40%",
+    icon: "chat" as const,
   },
   {
     title: "Schreib uns.",
     text: "Du hast eine Idee, eine Frage oder ein Thema, das fehlt?",
-    href: "#nachrichten",
+    href: "/kontakt",
     cta: "Nachricht schreiben",
     variant: "nachrichten" as const,
     tone: "orange" as const,
-    focus: "78% 42%",
+    img: berlin,
+    widths: [400, 600, 800],
+    focus: "50% 55%",
+    icon: "mail" as const,
   },
 ];
 ---
@@ -40,9 +49,9 @@ const ways = [
 <section class="mitmachen" id="mitmachen" aria-labelledby="mitmachen-heading">
   <div class="mitmachen__head">
     <h2 class="mitmachen__title" id="mitmachen-heading">
-      Meckern kann jeder. <span class="mitmachen__mark">Mitreden</span> auch.
+      Bring dich <span class="mitmachen__mark">ein</span>.
     </h2>
-    <p class="mitmachen__sub">Such dir aus, wie du einsteigst.</p>
+    <p class="mitmachen__sub">Ob Nachbarschaft, Unternehmen oder Investor: Es gibt einen Platz für dich am Tisch.</p>
   </div>
 
   <ul class="mitmachen__grid">
@@ -56,29 +65,56 @@ const ways = [
             </div>
             <div class="mitmachen__visual" aria-hidden="true">
               <Image
-                src={hero}
+                src={way.img}
                 alt=""
-                width={800}
-                height={600}
-                widths={[400, 600, 800]}
+                widths={way.widths}
                 sizes="(min-width: 900px) 30rem, 85vw"
                 loading="lazy"
                 decoding="async"
                 class="mitmachen__shot"
                 style={`object-position: ${way.focus}`}
               />
+              <span class:list={["mitmachen__symbol", `mitmachen__symbol--${way.variant}`]}>
+                {
+                  way.icon === "chat" ? (
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M15 10.5a1.8 1.8 0 0 1-1.8 1.8H7.5L4 15V5.3a1.8 1.8 0 0 1 1.8-1.8h7.4A1.8 1.8 0 0 1 15 5.3zM18 8.5h.2A1.8 1.8 0 0 1 20 10.3V20l-3.5-2.7h-5.7A1.8 1.8 0 0 1 9 15.5v-.5"
+                      />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17V7a1.5 1.5 0 0 1 1.5-1.5zM3.5 6.5 12 13l8.5-6.5"
+                      />
+                    </svg>
+                  )
+                }
+              </span>
             </div>
-            <a
-              class:list={[
-                "mitmachen__action",
-                "cta",
-                "mitmachen__action--pill",
-                way.variant === "nachrichten" && "cta--nachrichten",
-                way.variant === "forum" && "cta--forum",
-              ]}
-              href={way.href}
-            >
-              {way.cta}
+            <!-- Link deckt per ::after die ganze Kachel ab; der Button ist nur die Optik -->
+            <a class="mitmachen__link" href={way.href}>
+              <span
+                class:list={[
+                  "mitmachen__action",
+                  "cta",
+                  "mitmachen__action--pill",
+                  way.variant === "nachrichten" && "cta--nachrichten",
+                  way.variant === "forum" && "cta--forum",
+                ]}
+              >
+                {way.cta}
+              </span>
             </a>
           </article>
         </li>
@@ -87,27 +123,29 @@ const ways = [
   </ul>
 
   <p class="mitmachen__fine">
-    Du vertrittst ein Unternehmen oder eine Institution?
-    <a class="mitmachen__partner" href="#partner">Partner werden →</a>
+    Die City West braucht Investitionen, um sich klimagerecht weiterzuentwickeln. Gestalte mit, wohin sie fließen.
+    <a class="mitmachen__partner" href="/partner-werden">Partner werden →</a>
   </p>
 
   <div class="sponsors" data-sponsors>
-    <p class="sponsors__label">Initiiert von</p>
+    <p class="sponsors__label">Gegründet von</p>
     <div class="sponsors__marquee">
       <div class="sponsors__track">
         <ul class="sponsors__logos">
           {
             partners.map((logo) => (
               <li>
-                <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  height={160}
-                  densities={[1, 2]}
-                  loading="lazy"
-                  decoding="async"
-                  class="sponsors__logo"
-                />
+                <a class="sponsors__link" href={logo.href} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={logo.src.src}
+                    alt={`${logo.alt} (öffnet in neuem Tab)`}
+                    width={logo.src.width}
+                    height={logo.src.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="sponsors__logo"
+                  />
+                </a>
               </li>
             ))
           }
@@ -116,15 +154,17 @@ const ways = [
           {
             partners.map((logo) => (
               <li>
-                <Image
-                  src={logo.src}
-                  alt=""
-                  height={160}
-                  densities={[1, 2]}
-                  loading="lazy"
-                  decoding="async"
-                  class="sponsors__logo"
-                />
+                <a class="sponsors__link" href={logo.href} target="_blank" rel="noopener noreferrer" tabindex="-1">
+                  <img
+                    src={logo.src.src}
+                    alt=""
+                    width={logo.src.width}
+                    height={logo.src.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="sponsors__logo"
+                  />
+                </a>
               </li>
             ))
           }
@@ -291,6 +331,7 @@ const ways = [
   }
 
   .mitmachen__visual {
+    position: relative;
     display: flex;
     flex: 0 0 var(--tile-visual-h);
     align-items: center;
@@ -310,11 +351,90 @@ const ways = [
     border-radius: inherit;
   }
 
+  /* Symbol unten links auf dem Bild, in der Farbe des Buttons */
+  .mitmachen__symbol {
+    position: absolute;
+    left: clamp(0.75rem, 1.4vw, 1rem);
+    bottom: clamp(0.75rem, 1.4vw, 1rem);
+    display: grid;
+    place-items: center;
+    width: clamp(2.75rem, 4vw, 3.25rem);
+    height: clamp(2.75rem, 4vw, 3.25rem);
+    border-radius: 50%;
+    box-shadow: 0 0.35rem 1rem rgb(11 7 8 / 0.18);
+    transition: transform 0.45s var(--ease-bounce);
+  }
+
+  .mitmachen__symbol svg {
+    width: 52%;
+    height: 52%;
+  }
+
+  .mitmachen__symbol--forum {
+    background: var(--green);
+    color: var(--forum-text);
+  }
+
+  .mitmachen__symbol--nachrichten {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .mitmachen__link {
+    display: flex;
+    margin-top: auto;
+  }
+
+  .mitmachen__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .mitmachen__link:focus-visible {
+    outline: none;
+  }
+
+  .mitmachen__tile:has(.mitmachen__link:focus-visible) {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+  }
+
+  /* Hover auf der Kachel spielt die Button-Animation ab */
+  @media (hover: hover) and (pointer: fine) {
+    .mitmachen__tile:hover .mitmachen__action,
+    .mitmachen__link:focus-visible .mitmachen__action {
+      transform: scale(1.04);
+      color: var(--cta-hover-fg);
+    }
+
+    .mitmachen__tile:hover .mitmachen__action::before,
+    .mitmachen__link:focus-visible .mitmachen__action::before {
+      transform: scale(1);
+    }
+
+    .mitmachen__tile:hover .mitmachen__symbol {
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mitmachen__symbol {
+      transition: none;
+    }
+
+    .mitmachen__tile:hover .mitmachen__action,
+    .mitmachen__tile:hover .mitmachen__symbol {
+      transform: none;
+    }
+  }
+
   .mitmachen__action {
     align-self: stretch;
     width: 100%;
     min-height: var(--tile-cta-h);
-    margin-top: auto;
   }
 
   .mitmachen__action--pill {
@@ -340,14 +460,21 @@ const ways = [
     .mitmachen__tile:focus-within .mitmachen__visual {
       background: rgb(245 241 228 / 0.12);
     }
+  }
 
-    .mitmachen__tile:hover .mitmachen__action,
-    .mitmachen__tile:focus-within .mitmachen__action {
-      --cta-bg: var(--beige);
-      --cta-fg: #3d2a22;
-      --cta-hover-bg: var(--yellow);
-      --cta-hover-fg: var(--ink);
-    }
+  /* Buttons: Red mit dunkelgrün → hellgrün, Schreib uns dunkelgelb → hellgelb (Hover auf der Kachel) */
+  .mitmachen__action.cta--forum {
+    --cta-bg: var(--green);
+    --cta-fg: var(--forum-text);
+    --cta-hover-bg: var(--sheet);
+    --cta-hover-fg: var(--green);
+  }
+
+  .mitmachen__action.cta--nachrichten {
+    --cta-bg: var(--yellow);
+    --cta-fg: var(--ink);
+    --cta-hover-bg: var(--yellow-light);
+    --cta-hover-fg: var(--ink);
   }
 
   .mitmachen__fine {
@@ -383,19 +510,8 @@ const ways = [
     padding: clamp(1.75rem, 4vh, 2.75rem) 0 clamp(2.25rem, 5vh, 3.25rem);
     overflow-x: clip;
     background: var(--beige);
-    border-radius: 0 0 clamp(1.75rem, 3.2vw, 2.5rem) clamp(1.75rem, 3.2vw, 2.5rem);
-  }
-
-  @media (max-width: 719px) {
-    .sponsors {
-      margin-bottom: 0;
-      border-radius: 0;
-      transition: border-radius 0.55s var(--ease-out);
-    }
-
-    .sponsors.is-seen {
-      border-radius: 0 0 clamp(2.75rem, 6vw, 4.75rem) clamp(2.75rem, 6vw, 4.75rem);
-    }
+    /* gleiche Rundung wie die Unterkante von .page-sheet (SiteFooter) */
+    border-radius: 0 0 clamp(2.75rem, 6vw, 4.75rem) clamp(2.75rem, 6vw, 4.75rem);
   }
 
   .sponsors__label {
@@ -434,6 +550,11 @@ const ways = [
     display: flex;
     align-items: center;
     padding: 0.5rem 0.25rem;
+  }
+
+  .sponsors__link {
+    display: block;
+    border-radius: 0.5rem;
   }
 
   .sponsors__logo {
@@ -476,11 +597,6 @@ const ways = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sponsors.is-seen {
-      border-radius: 0 0 clamp(2.75rem, 6vw, 4.75rem) clamp(2.75rem, 6vw, 4.75rem);
-      transition: none;
-    }
-
     .sponsors__marquee {
       -webkit-mask-image: none;
       mask-image: none;

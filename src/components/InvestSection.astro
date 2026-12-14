@@ -1,0 +1,639 @@
+---
+/**
+ * „Gestalte deinen Standort mit.“ – Ansprache an Unternehmen und Investoren.
+ * Beim Hereinscrollen wächst eine Wiese hoch: drei Hügel-Ebenen, Blumen ploppen auf,
+ * eine Figur schaut hinter dem Hügel hervor. Reines CSS (scroll-driven), nur transform –
+ * kein Script. Ohne Unterstützung oder bei „Bewegung reduzieren“: alles steht still da.
+ */
+import { Image } from "astro:assets";
+import andreas from "../assets/team/andreas-schulten.png";
+
+// Hügelkanten (viewBox 1440 × 320): weiche Bögen, vorne kleinteiliger
+const scallop = (y: number, widths: number[], lift: number[]) => {
+  let x = 0;
+  let d = `M0 320V${y}`;
+  widths.forEach((w, i) => {
+    const h = lift[i % lift.length];
+    d += `C${x + w * 0.2} ${y - h} ${x + w * 0.8} ${y - h} ${x + w} ${y}`;
+    x += w;
+  });
+  return `${d}V320Z`;
+};
+const hillBack = scallop(130, [190, 260, 150, 230, 210, 180, 220], [70, 95, 55, 85, 75, 60, 90]);
+const hillMid = scallop(190, [150, 120, 210, 160, 130, 190, 140, 170, 170], [55, 40, 70, 48, 38, 62, 45, 58, 50]);
+const hillFront = scallop(238, [95, 120, 80, 140, 110, 90, 130, 100, 115, 85, 125, 95, 155], [40, 50, 34, 56, 44, 36, 52, 40, 48, 34, 52, 38, 58]);
+
+// Blumen: Typ, Position (links in %, unten in % der Wiese), Größe, Verzögerung
+type Flower = { type: "daisy" | "tulip" | "bloom" | "puff"; x: number; y: number; s: number; d: number; flip?: boolean };
+const midFlowers: Flower[] = [
+  { type: "daisy", x: 4, y: 30, s: 1, d: 0 },
+  { type: "tulip", x: 27, y: 28, s: 0.85, d: 1 },
+  { type: "bloom", x: 47, y: 29, s: 1.05, d: 2 },
+  { type: "daisy", x: 93, y: 28, s: 0.95, d: 3, flip: true },
+];
+const frontFlowers: Flower[] = [
+  { type: "puff", x: 14, y: 6, s: 0.7, d: 1 },
+  { type: "bloom", x: 44, y: 5, s: 0.75, d: 2, flip: true },
+  { type: "tulip", x: 77, y: 6, s: 0.7, d: 3 },
+];
+
+const ways = [
+  {
+    title: "Projekt-Sponsoring",
+    text: "Finanziere gezielt eine Machbarkeitsstudie, einen Testentwurf oder eine Themen-Werkstatt. Du weißt genau, wohin dein Geld fließt.",
+  },
+  {
+    title: "Förderpartnerschaft",
+    text: "Unterstütze die Initiative dauerhaft und sei regelmäßig dabei: bei den Foren vor Ort, in den Arbeitsgruppen und im Netzwerk.",
+  },
+  {
+    title: "Dialog-Partnerschaft",
+    text: "Du planst ein Vorhaben in der City West? Wir organisieren früh einen offenen Dialog mit Bezirk und Nachbarschaft. Ergebnisoffen.",
+  },
+] as const;
+---
+
+<section class="invest" id="partner" aria-labelledby="invest-title">
+  <!-- Blumen-Vorlagen, einmal definiert, per <use> wiederverwendet -->
+  <svg class="invest__defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="fl-daisy" viewBox="0 0 120 200">
+        <path d="M60 200V92" stroke="#3a7a30" stroke-width="7" stroke-linecap="round" />
+        <path d="M60 158c-6-26-30-34-44-30 2 18 22 32 44 30Z" fill="#5aaf72" />
+        <path d="M60 140c8-22 28-28 40-24-4 16-22 26-40 24Z" fill="#5aaf72" />
+        <g fill="#d9c4f0">
+          <ellipse cx="60" cy="38" rx="13" ry="26" />
+          <ellipse cx="60" cy="38" rx="13" ry="26" transform="rotate(45 60 64)" />
+          <ellipse cx="60" cy="38" rx="13" ry="26" transform="rotate(90 60 64)" />
+          <ellipse cx="60" cy="38" rx="13" ry="26" transform="rotate(135 60 64)" />
+          <ellipse cx="60" cy="38" rx="13" ry="26" transform="rotate(180 60 64)" />
+          <ellipse cx="60" cy="38" rx="13" ry="26" transform="rotate(225 60 64)" />
+          <ellipse cx="60" cy="38" rx="13" ry="26" transform="rotate(270 60 64)" />
+          <ellipse cx="60" cy="38" rx="13" ry="26" transform="rotate(315 60 64)" />
+        </g>
+        <circle cx="60" cy="64" r="15" fill="#e9cb6f" />
+      </symbol>
+      <symbol id="fl-tulip" viewBox="0 0 120 200">
+        <path d="M60 200c2-40 4-70-2-104" stroke="#3a7a30" stroke-width="7" stroke-linecap="round" fill="none" />
+        <path d="M58 170c-10-30-34-40-48-36 4 22 26 38 48 36Z" fill="#5aaf72" />
+        <path d="M24 50c0-12 8-20 14-26l10 16 12-22 12 22 10-16c6 6 14 14 14 26 0 28-16 46-36 46S24 78 24 50Z" fill="#e9cb6f" />
+      </symbol>
+      <symbol id="fl-bloom" viewBox="0 0 120 200">
+        <path d="M60 200c-2-40 0-70 4-110" stroke="#3a7a30" stroke-width="7" stroke-linecap="round" fill="none" />
+        <path d="M62 150c10-26 34-32 48-26-4 20-26 32-48 26Z" fill="#5aaf72" />
+        <g fill="#ef856f">
+          <circle cx="64" cy="26" r="22" />
+          <circle cx="92" cy="50" r="22" />
+          <circle cx="82" cy="82" r="22" />
+          <circle cx="46" cy="82" r="22" />
+          <circle cx="36" cy="50" r="22" />
+        </g>
+        <circle cx="64" cy="56" r="16" fill="#d9c4f0" />
+      </symbol>
+      <symbol id="fl-puff" viewBox="0 0 120 200">
+        <path d="M60 200V100" stroke="#3a7a30" stroke-width="7" stroke-linecap="round" />
+        <path d="M60 170c-8-22-28-28-42-24 4 18 22 28 42 24Z" fill="#5aaf72" />
+        <circle cx="60" cy="64" r="40" fill="#7cc1ea" />
+        <circle cx="60" cy="64" r="16" fill="#e9cb6f" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="invest__meadow" aria-hidden="true">
+    <div class="invest__layer invest__layer--back" data-rise="0.3" style="--fill: #5aaf72">
+      <svg class="invest__hill" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+        <path d={hillBack} fill="#5aaf72" />
+      </svg>
+    </div>
+
+    <img class="invest__figure" src="/characters/springendearchitektin.svg" alt="" width="830" height="1296" loading="lazy" decoding="async" data-drift="0.4" />
+
+    <div class="invest__layer invest__layer--mid" data-rise="0.55" style="--fill: #8fd174">
+      <svg class="invest__hill" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+        <path d={hillMid} fill="#8fd174" />
+      </svg>
+      {
+        midFlowers.map((f) => (
+          <svg
+            class:list={["invest__flower", f.flip && "invest__flower--flip"]}
+            style={`--x:${f.x}%; --y:${f.y}%; --s:${f.s}; --d:${f.d}`}
+            viewBox="0 0 120 200"
+            focusable="false"
+          >
+            <use href={`#fl-${f.type}`} />
+          </svg>
+        ))
+      }
+    </div>
+
+    <div class="invest__layer invest__layer--front" data-rise="0.85" style="--fill: var(--sheet)">
+      <svg class="invest__hill" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+        <path d={hillFront} fill="var(--sheet)" />
+      </svg>
+      {
+        frontFlowers.map((f) => (
+          <svg
+            class:list={["invest__flower", f.flip && "invest__flower--flip"]}
+            style={`--x:${f.x}%; --y:${f.y}%; --s:${f.s}; --d:${f.d}`}
+            viewBox="0 0 120 200"
+            focusable="false"
+          >
+            <use href={`#fl-${f.type}`} />
+          </svg>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="invest__field">
+    <div class="invest__head">
+      <p class="invest__kicker">Für Unternehmen und Investoren</p>
+      <h2 class="invest__title" id="invest-title">Gestalte deinen Standort&nbsp;mit.</h2>
+      <p class="invest__lead">
+        Die Zukunft der City West wird jetzt verhandelt. Wer sich im WerkStadtForum engagiert, sitzt mit Politik,
+        Verwaltung, Wissenschaft und Stadtgesellschaft an einem Tisch und gestaltet die Rahmenbedingungen für den
+        eigenen Standort aktiv mit.
+      </p>
+      <p class="invest__proof">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M3 8.5 6.4 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Die Charta 2040 ist Grundlage der Bereichsentwicklungsplanung City West des Bezirks.
+      </p>
+    </div>
+
+    <ol class="invest__ways">
+      {
+        ways.map((way, i) => (
+          <li class="invest__way" style={`--i: ${i}`}>
+            <span class="invest__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="invest__way-title">{way.title}</h3>
+            <p class="invest__way-text">{way.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="invest__contact">
+      <div class="invest__person">
+        <Image src={andreas} alt="" widths={[96, 160]} sizes="4rem" class="invest__photo" loading="lazy" decoding="async" />
+        <p class="invest__person-text">
+          <strong>Andreas Schulten</strong>
+          <span>Ansprechpartner für Partnerschaften</span>
+        </p>
+      </div>
+      <a class="cta cta--forum invest__cta" href="/partner-werden#anfrage">Gespräch vereinbaren</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  /*
+   * Parallax der Wiese: Alle drei Ebenen starten unten und kommen gleichzeitig an, legen aber
+   * verschieden weite Wege zurück (data-rise × Wiesenhöhe); der helle Vordergrund am weitesten.
+   * Die Kurve bremst sanft ab und geht danach ohne Knick in ein leichtes Weiterdriften über –
+   * die Ebenen rasten also nicht ein, sondern bewegen sich beim Weiterscrollen minimal weiter.
+   * Die Figur driftet mit (über `translate`, damit ihre CSS-Animation erhalten bleibt).
+   * Per Script statt scroll-driven CSS, damit es überall läuft und mit Lenis synchron bleibt.
+   */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const section = document.querySelector<HTMLElement>(".invest");
+  const meadow = section?.querySelector<HTMLElement>(".invest__meadow");
+  const layers = section ? [...section.querySelectorAll<HTMLElement>("[data-rise]")] : [];
+  const figure = section?.querySelector<HTMLElement>("[data-drift]");
+
+  // Steigung nach dem Ankommen (Anteil der Ebenen-Strecke pro Fortschrittseinheit)
+  const DRIFT = 0.16;
+  // Hermite-Kurve: f(0) = 1 (ganz unten), f'(0) = -1 (gemächlicher Start), f(1) = 0 (angekommen),
+  // f'(1) = -DRIFT – danach linear weiter mit genau dieser Steigung, also ohne Ruck.
+  const curve = (p: number) => {
+    if (p >= 1) return -(Math.min(p, 2.6) - 1) * DRIFT;
+    const p2 = p * p;
+    const p3 = p2 * p;
+    return 2 * p3 - 3 * p2 + 1 - (p3 - 2 * p2 + p) - DRIFT * (p3 - p2);
+  };
+
+  if (section && meadow && layers.length) {
+    let active = false;
+    let inView = false;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      if (!active) return;
+      const rect = meadow.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0: Wiese erreicht unten den Bildschirm · 1: Wiesenmitte bei 30 % der Bildschirmhöhe
+      const p = Math.max((vh - rect.top) / (vh * 0.7 + rect.height * 0.5), 0);
+      const f = curve(p);
+      for (const layer of layers) {
+        const y = f * Number(layer.dataset.rise) * rect.height;
+        layer.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      }
+      if (figure) {
+        const y = Math.min(f, 0) * Number(figure.dataset.drift) * rect.height;
+        figure.style.translate = `0 ${y.toFixed(1)}px`;
+      }
+    };
+
+    const request = () => {
+      if (active && inView && !frame) frame = requestAnimationFrame(update);
+    };
+
+    const toggle = () => {
+      active = !reduce.matches;
+      section.classList.toggle("is-parallax", active);
+      if (active) update();
+      else {
+        layers.forEach((layer) => (layer.style.transform = ""));
+        if (figure) figure.style.translate = "";
+      }
+    };
+
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        request();
+      },
+      { rootMargin: "25% 0px" },
+    ).observe(meadow);
+
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request, { passive: true });
+    reduce.addEventListener("change", toggle);
+    toggle();
+  }
+</script>
+
+<style>
+  .invest {
+    --field: var(--sheet);
+    --round: clamp(1.5rem, 3.2vw, 2.75rem);
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(3rem, 10vh, 7rem);
+    background: var(--beige);
+    color: var(--green);
+  }
+
+  .invest__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  /* ——— Wiese ——— */
+  .invest__meadow {
+    position: relative;
+    height: clamp(11rem, 30vw, 26rem);
+    overflow: clip;
+    margin-bottom: -1px; /* keine Haarlinie zur Fläche */
+    view-timeline: --meadow block;
+  }
+
+  .invest__layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Fläche unter jedem Hügel: Beim Weiterdriften nach oben entsteht so keine Lücke */
+  .invest__layer::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    right: 0;
+    left: 0;
+    height: 60%;
+    background: var(--fill);
+  }
+
+  .invest__hill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .invest__layer--back {
+    z-index: 1;
+  }
+
+  .invest__layer--mid {
+    z-index: 3;
+  }
+
+  .invest__layer--front {
+    z-index: 4;
+  }
+
+  .invest__flower {
+    position: absolute;
+    left: var(--x);
+    bottom: var(--y);
+    width: calc(clamp(2.6rem, 7.5vw, 7rem) * var(--s));
+    height: auto;
+    aspect-ratio: 120 / 200;
+    overflow: visible;
+    transform-origin: 50% 100%;
+  }
+
+  .invest__flower--flip {
+    scale: -1 1;
+  }
+
+  /* Figur schaut zwischen hinterem und mittlerem Hügel hervor */
+  .invest__figure {
+    position: absolute;
+    z-index: 2;
+    right: 10%;
+    bottom: 0;
+    width: auto;
+    height: 92%;
+    transform: translate3d(0, 6%, 0);
+  }
+
+  /* Desktop: höhere Wiese, damit die Ebenen Platz zum Gegeneinanderlaufen haben */
+  @media (min-width: 1024px) {
+    .invest__meadow {
+      height: min(36rem, 38vw, 62vh);
+    }
+  }
+
+  /* Parallax per Script (siehe oben): CSS-Animation der Ebenen aus, transform kommt inline */
+  .invest.is-parallax .invest__layer {
+    animation: none;
+    will-change: transform;
+  }
+
+  .invest.is-parallax .invest__figure {
+    will-change: transform, translate;
+  }
+
+  /* ——— Rasenfläche mit Inhalt ——— */
+  .invest__field {
+    position: relative;
+    z-index: 5;
+    padding: clamp(1.5rem, 4vh, 3rem) var(--gutter) clamp(3.5rem, 10vh, 6.5rem);
+    border-radius: 0 0 var(--round) var(--round);
+    background: var(--field);
+  }
+
+  .invest__head {
+    max-width: 52rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .invest__kicker {
+    margin: 0;
+    font-size: clamp(0.8125rem, 1vw, 0.95rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .invest__title {
+    margin: clamp(0.6rem, 1.6vh, 1rem) 0 0;
+    font-size: clamp(2.6rem, 8.5vw, 7.25rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+
+  .invest__lead {
+    max-width: 40rem;
+    margin: clamp(1.1rem, 3vh, 1.75rem) auto 0;
+    color: var(--text);
+    font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+
+  .invest__proof {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    margin: clamp(1.25rem, 3vh, 1.75rem) 0 0;
+    padding: 0.7em 1.15em;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--forum-text);
+    font-size: clamp(0.875rem, 1.05vw, 1rem);
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  .invest__proof svg {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .invest__ways {
+    display: grid;
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+    max-width: 72rem;
+    margin: clamp(2.25rem, 6vh, 3.75rem) auto 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+
+  .invest__way {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.4vw, 2rem);
+    border-radius: clamp(1.25rem, 2.2vw, 1.85rem);
+    background: var(--beige);
+  }
+
+  .invest__num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--green);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+
+  .invest__way-title {
+    margin: clamp(0.9rem, 2vh, 1.25rem) 0 0;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .invest__way-text {
+    margin: 0.6rem 0 0;
+    color: var(--text);
+    font-size: clamp(0.975rem, 1.1vw, 1.05rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .invest__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin-top: clamp(2rem, 5vh, 3rem);
+  }
+
+  .invest__person {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .invest__photo {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--yellow);
+  }
+
+  .invest__person-text {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    line-height: 1.25;
+  }
+
+  .invest__person-text strong {
+    font-weight: 800;
+  }
+
+  .invest__person-text span {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (min-width: 860px) {
+    .invest__ways {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ——— Hereinwachsen beim Scrollen (nur transform, kein Script) ——— */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .invest__layer,
+      .invest__figure,
+      .invest__flower,
+      .invest__head,
+      .invest__way {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+      }
+
+      /* Wiese: läuft an der Wiese selbst – fertig gewachsen, wenn sie die Bildschirmmitte erreicht */
+      .invest__layer,
+      .invest__figure,
+      .invest__flower {
+        animation-timeline: --meadow;
+      }
+
+      .invest__layer--back {
+        animation-name: meadow-grow;
+        animation-range: entry 0% cover 35%;
+      }
+
+      .invest__layer--mid {
+        animation-name: meadow-grow;
+        animation-range: entry 25% cover 42%;
+      }
+
+      .invest__layer--front {
+        animation-name: meadow-grow;
+        animation-range: entry 50% cover 50%;
+      }
+
+      /* Blumen ploppen nacheinander auf, mit leichtem Nachfedern */
+      .invest__flower {
+        animation-name: flower-pop;
+        animation-range: cover calc(30% + var(--d) * 5%) cover calc(46% + var(--d) * 5%);
+      }
+
+      .invest__figure {
+        animation-name: figure-peek;
+        animation-range: cover 30% cover 58%;
+      }
+
+      /* Inhalt: jedes Element an seinem eigenen Eintritt */
+      .invest__head,
+      .invest__way {
+        animation-name: field-rise;
+        animation-timeline: view();
+      }
+
+      .invest__head {
+        animation-range: entry 0% entry 70%;
+      }
+
+      .invest__way {
+        animation-range: entry calc(var(--i) * 12%) entry calc(60% + var(--i) * 12%);
+      }
+    }
+  }
+
+  @keyframes meadow-grow {
+    from {
+      transform: translate3d(0, 100%, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes flower-pop {
+    0% {
+      transform: scale(0);
+    }
+    70% {
+      transform: scale(1.12);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes figure-peek {
+    from {
+      transform: translate3d(0, 100%, 0);
+    }
+    to {
+      transform: translate3d(0, 6%, 0);
+    }
+  }
+
+  @keyframes field-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1.75rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .invest__way,
+    .invest__proof {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

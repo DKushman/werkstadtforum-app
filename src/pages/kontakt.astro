@@ -1,0 +1,227 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import architektin from "../assets/hero/springendearchitektin.webp";
+import "../styles/form.css";
+
+const title = "Kontakt – WerkStadtForum";
+const description =
+  "Du hast eine Idee, eine Frage oder ein Thema, das im Forum fehlt? Schreib dem WerkStadtForum – wir melden uns.";
+
+// Platzhalter: Versand-Endpoint fehlt noch
+const formAction = "/api/kontakt";
+
+const topics = ["Frage", "Idee", "Thema fürs Forum", "Presse", "Sonstiges"];
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Kontakt",
+  description,
+  url: canonical.href,
+  inLanguage: "de-DE",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "WerkStadtForum",
+    url: Astro.site?.href ?? "https://werkstadtforum.de/",
+  },
+};
+---
+
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Nav />
+  <div class="page-sheet">
+    <main class="kontakt">
+      <div class="kontakt__aside">
+        <div class="kontakt__copy">
+          <h1 class="kontakt__title">
+            <span class="line-rise"><span>Schreib uns.</span></span>
+          </h1>
+          <p class="kontakt__lead">
+            Du hast eine Idee, eine Frage oder ein Thema, das im Forum fehlt? Wir lesen alles und melden uns.
+          </p>
+        </div>
+        <div class="kontakt__figure">
+          <Image
+            src={architektin}
+            alt=""
+            widths={[360, 560, 900]}
+            sizes="(min-width: 900px) 30vw, 46vw"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+
+      <div class="kontakt__card">
+        <form class="form" action={formAction} method="post">
+          <div class="form__row form__row--2">
+            <div class="form__field">
+              <label class="form__label" for="k-name">Name <span class="form__req">*</span></label>
+              <input class="form__input" id="k-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="k-mail">E-Mail <span class="form__req">*</span></label>
+              <input class="form__input" id="k-mail" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+
+          <fieldset class="form__fieldset">
+            <legend class="form__label">Worum geht's?</legend>
+            <ul class="form__chips">
+              {
+                topics.map((topic, i) => (
+                  <li>
+                    <label class="form__chip">
+                      <input type="radio" name="thema" value={topic} checked={i === 0} />
+                      {topic}
+                    </label>
+                  </li>
+                ))
+              }
+            </ul>
+          </fieldset>
+
+          <div class="form__field">
+            <label class="form__label" for="k-text">Deine Nachricht <span class="form__req">*</span></label>
+            <textarea class="form__input" id="k-text" name="nachricht" rows="6" required></textarea>
+          </div>
+
+          <label class="form__consent">
+            <input type="checkbox" name="datenschutz" required />
+            <span>
+              Ich bin einverstanden, dass meine Angaben zur Beantwortung gespeichert werden. Mehr dazu in der
+              <a href="/datenschutz">Datenschutzerklärung</a>.
+            </span>
+          </label>
+
+          <button class="form__submit cta cta--forum" type="submit">Nachricht senden</button>
+          <p class="form__note"><span aria-hidden="true">*</span> Pflichtfeld</p>
+        </form>
+      </div>
+    </main>
+  </div>
+  <SiteFooter />
+</Base>
+
+<style>
+  .kontakt {
+    --kontakt-nav: calc(clamp(4rem, 11vw, 4.75rem) + max(0.35rem, env(safe-area-inset-top, 0px)));
+    display: grid;
+    gap: clamp(1.5rem, 4vh, 2.5rem);
+    padding: calc(var(--kontakt-nav) + clamp(1.5rem, 5vh, 3rem)) var(--gutter) clamp(3rem, 9vh, 5.5rem);
+  }
+
+  .kontakt__aside {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    align-items: end;
+    gap: 1rem;
+  }
+
+  .kontakt__title {
+    color: var(--green);
+    font-size: clamp(2.65rem, 11.5vw, 5.65rem);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+
+  .kontakt__lead {
+    max-width: 26rem;
+    margin: clamp(0.85rem, 2vh, 1.25rem) 0 0;
+    color: var(--green);
+    font-size: clamp(1rem, 0.9rem + 0.45vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    animation: kontakt-in 0.9s var(--ease-out) 0.16s both;
+  }
+
+  .kontakt__figure {
+    margin-bottom: -0.5rem;
+    animation: kontakt-in 0.85s var(--ease-out) 0.12s both;
+  }
+
+  .kontakt__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Leichtes „Atmen“ nach dem Intro: nur transform, läuft auf dem Compositor */
+  @media (prefers-reduced-motion: no-preference) {
+    .kontakt__figure img {
+      transform-origin: 50% 60%;
+      animation: kontakt-breathe 3.6s ease-in-out 1s infinite alternate;
+    }
+  }
+
+  @keyframes kontakt-breathe {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.035);
+    }
+  }
+
+  .kontakt__card {
+    margin-block: auto;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: clamp(1.25rem, 2.4vw, 2rem);
+    background: var(--pill-bg);
+    box-shadow: 0 0.5rem 2rem rgb(11 7 8 / 0.06);
+    animation: kontakt-in 0.9s var(--ease-out) 0.28s both;
+  }
+
+  @keyframes kontakt-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1.25rem, 0);
+    }
+  }
+
+  /* Desktop: Figur links, Formular rechts */
+  @media (min-width: 900px) {
+    .kontakt {
+      --kontakt-nav: calc(clamp(0.65rem, 1.5vw, 1rem) * 2 + clamp(2.5rem, 3.4vw, 3.5rem));
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+      column-gap: clamp(2rem, 5vw, 5rem);
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    .kontakt__aside {
+      position: sticky;
+      top: calc(var(--kontakt-nav) + 1.5rem);
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 4vh, 2.5rem);
+    }
+
+    /* Figur passt mit Headline in die Bildschirmhöhe (Seitenverhältnis ≈ 1 : 1,56) */
+    .kontakt__figure {
+      width: min(78%, calc((100vh - 24rem) / 1.56));
+      width: min(78%, calc((100svh - 24rem) / 1.56));
+      min-width: 12rem;
+      margin: 0 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kontakt__lead,
+    .kontakt__figure,
+    .kontakt__card {
+      animation: none;
+    }
+  }
+</style>

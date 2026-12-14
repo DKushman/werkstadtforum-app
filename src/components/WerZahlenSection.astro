@@ -1,23 +1,38 @@
 ---
 // Hochfahrende Fläche nach dem „Wer ist dabei?“-Hero: das Forum in Zahlen, über die volle Breite.
-const stats = [
+// Auch auf „Partner werden“ im Einsatz (eigene Zahlen + sichtbare Überschrift per Props).
+type Stat = { kicker?: string; value: string; text: string };
+
+interface Props {
+  stats?: Stat[];
+  /** sichtbare Überschrift über den Zahlen; ohne bleibt sie nur für Screenreader */
+  heading?: string;
+  id?: string;
+}
+
+const defaultStats: Stat[] = [
   { kicker: "Seit", value: "2019", text: "an einem Tisch" },
   { value: "65+", text: "Mitglieder bei den Foren vor Ort" },
-  { value: "17", text: "Fachleute im Kuratorium" }, // Zahl noch zu bestätigen
-  { value: "5", text: "Initiatoren" },
-] as const;
+  { value: "18", text: "Fachleute im Kuratorium" }, // Zahl noch zu bestätigen
+  { value: "5", text: "Gründer" },
+];
+
+const { stats = defaultStats, heading, id = "zahlen" } = Astro.props;
+const titleId = `${id}-title`;
 ---
 
-<section class="rise-sheet wer-zahlen" slot="sheet" id="zahlen" aria-labelledby="wer-zahlen-title" data-nav-dark>
-  <div class="wer-zahlen__content">
-    <h2 class="visually-hidden" id="wer-zahlen-title">Das WerkStadtForum in Zahlen</h2>
+<section class="rise-sheet wer-zahlen" slot="sheet" id={id} aria-labelledby={titleId} data-nav-dark>
+  <div class:list={["wer-zahlen__content", heading && "wer-zahlen__content--head"]}>
+    <h2 class:list={[heading ? "wer-zahlen__title" : "visually-hidden"]} id={titleId}>
+      {heading ?? "Das WerkStadtForum in Zahlen"}
+    </h2>
     <ul class="wer-zahlen__row">
       {
         stats.map((stat, i) => (
           <li class="wer-zahlen__item" style={`--i: ${i}`}>
             <p class="wer-zahlen__value">
               {/* Kicker-Zeile bei allen gleich hoch, damit die Zahlen auf einer Linie stehen */}
-              <span class="wer-zahlen__kicker">{"kicker" in stat ? stat.kicker : "\u00a0"}</span>
+              <span class="wer-zahlen__kicker">{stat.kicker ?? "\u00a0"}</span>
               <span class="wer-zahlen__num">{stat.value}</span>
             </p>
             <p class="wer-zahlen__text">{stat.text}</p>
@@ -42,6 +57,23 @@ const stats = [
     flex: 1 1 auto;
     align-items: center;
     padding: clamp(6.5rem, 22vh, 11rem) var(--gutter) clamp(3rem, 9vh, 5rem);
+  }
+
+  /* mit sichtbarer Überschrift: Titel oben, Zahlen darunter */
+  .wer-zahlen__content--head {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(1.75rem, 5vh, 3rem);
+  }
+
+  .wer-zahlen__title {
+    margin: 0;
+    font-size: clamp(2.3rem, 9.5vw, 4.25rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
   }
 
   /* Mobil 2 × 2, ab 900 px vier Spalten über die volle Breite, getrennt durch feine Linien */

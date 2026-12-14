@@ -1,0 +1,119 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import PageHero from "../components/PageHero.astro";
+import PillLink from "../components/PillLink.astro";
+import MitmachenSection from "../components/MitmachenSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import student from "../assets/hero/student.webp";
+
+const title = "Foren & Ergebnisse – WerkStadtForum";
+const description =
+  "Was in den Foren des WerkStadtForums besprochen wurde und was dabei herausgekommen ist. Die ersten Ergebnisse folgen.";
+const lead =
+  "Hier findest du, was in den Foren besprochen wurde und was dabei herausgekommen ist: Themen, Abstimmungen und die nächsten Schritte.";
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Foren & Ergebnisse",
+  description,
+  url: canonical.href,
+  inLanguage: "de-DE",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "WerkStadtForum",
+    url: Astro.site?.href ?? "https://werkstadtforum.de/",
+  },
+};
+---
+
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Nav />
+  <div class="page-sheet">
+    <main>
+      <PageHero
+        title={["Foren &", "Ergebnisse"]}
+        lead={lead}
+        image={student}
+        flip
+      >
+        <Fragment slot="actions">
+          <PillLink href="#stand" label="Zum aktuellen Stand" variant="on-beige" />
+        </Fragment>
+        <!-- Hellgrüne Fläche schiebt sich über den klebenden Hero (wie auf den anderen Unterseiten) -->
+        <section class="rise-sheet stand-sheet" slot="sheet" id="stand" aria-labelledby="stand-title">
+          <div class="stand-sheet__content">
+            <h2 class="stand-sheet__title" id="stand-title">Noch keine Ergebnisse.</h2>
+            <p class="stand-sheet__text">
+              Es gibt noch keine Daten, mit denen wir arbeiten können. Sobald die ersten Foren gelaufen sind,
+              findest du die Ergebnisse hier.
+            </p>
+            <p class="stand-sheet__chip">Die Seite wird laufend aktualisiert.</p>
+          </div>
+        </section>
+      </PageHero>
+      <div class="forum-bridge">
+        <MitmachenSection />
+      </div>
+    </main>
+  </div>
+  <SiteFooter />
+</Base>
+
+<style>
+  .stand-sheet {
+    --sheet-bg: var(--sheet);
+    --sheet-fg: var(--green);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stand-sheet__content {
+    display: grid;
+    flex: 1 1 auto;
+    align-content: center;
+    justify-items: start;
+    gap: clamp(1rem, 2.6vh, 1.5rem);
+    padding: clamp(6.5rem, 22vh, 11rem) var(--gutter) clamp(3rem, 9vh, 5.5rem);
+  }
+
+  .stand-sheet__title {
+    margin: 0;
+    font-size: clamp(2.4rem, 8vw, 6.25rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .stand-sheet__text {
+    max-width: 34rem;
+    margin: 0;
+    font-size: clamp(1rem, 1.35vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .stand-sheet__chip {
+    margin: 0;
+    padding: 0.5em 1em;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--forum-text);
+    font-size: clamp(0.875rem, 1vw, 0.95rem);
+    font-weight: 800;
+  }
+
+  /* Figur etwas weiter rechts als im Standard-Hero (mobil liegt sie im Fluss, siehe PageHero) */
+  @media (min-width: 841px) {
+    :global(#about-pin .about-hero__figure) {
+      right: -8vw;
+    }
+  }
+</style>

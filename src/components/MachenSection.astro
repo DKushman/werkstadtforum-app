@@ -31,7 +31,7 @@ const cards = [
       { term: "Wie oft", def: "Immer, wann du willst." },
       {
         term: "Wie",
-        def: "Lesen ohne Anmeldung. Mitreden mit kurzer Anmeldung per E-Mail, auf Wunsch anonym.",
+        def: "Lesen, abstimmen, kommentieren – ohne Anmeldung. Mit Namen oder anonym.",
       },
     ],
     href: "/forum",
@@ -47,8 +47,8 @@ const cards = [
         <div class="machen__copy">
           <h2 class="machen__title" id="machen-title">Wir bringen alle an einen Tisch.</h2>
           <p class="machen__lead">
-            Seit 2019 treffen sich hier alle, denen die City West nicht egal ist. Wer mitmachen will,
-            ist willkommen.
+            Seit 2019 bringen wir die zusammen, die über die City West entscheiden, in sie investieren und in ihr
+            leben. Unsere Aufgabe: Konflikte erkennen und mit guten Diskussionen zeigen, wie man trotzdem ans Ziel kommt.
           </p>
         </div>
 
@@ -136,9 +136,8 @@ const cards = [
   }
 
   .machen__panel {
-    position: sticky;
-    top: 0;
-    z-index: 2;
+    position: relative;
+    z-index: 0;
     background: var(--yellow);
   }
 
@@ -461,9 +460,45 @@ const cards = [
     }
   }
 
-  @media (max-width: 959px) and (max-height: 520px) {
-    .machen__panel {
-      position: relative;
+  /* Mobil/Tablet: kein Sticky, normal scrollen, kompakte Karten */
+  @media (max-width: 959px) {
+    .machen__scroll {
+      margin-top: calc(clamp(1.35rem, 3.2vw, 2.75rem) * -1);
+    }
+
+    .machen__sticky {
+      padding-bottom: calc(0.85rem + clamp(1.35rem, 3.2vw, 2.75rem));
+    }
+
+    .machen__title {
+      max-width: 16ch;
+    }
+
+    .machen__list {
+      padding-top: clamp(1.75rem, 5vh, 2.5rem);
+    }
+
+    .machen__item,
+    .machen__item:last-child {
+      min-height: 0;
+      padding-top: clamp(1.25rem, 4vh, 2rem);
+    }
+
+    .machen__item:first-child {
+      padding-top: 0;
+    }
+
+    .machen__card-title {
+      font-size: clamp(1.85rem, 8.5vw, 2.75rem);
+    }
+
+    .machen__bridge {
+      padding-bottom: clamp(2rem, 8vh, 3rem);
+    }
+
+    .heads__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.3rem, 1.2vw, 0.5rem);
     }
   }
 
@@ -503,7 +538,7 @@ const cards = [
 
   if (section && items.length) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const panel = section.querySelector<HTMLElement>(".machen__panel");
+    const desktop = matchMedia("(min-width: 960px)");
 
     const armFill = () => section.classList.add("is-ready");
 
@@ -511,13 +546,18 @@ const cards = [
       items.forEach((item) => item.classList.add("is-lit"));
       armFill();
     } else {
-      /* Genau eine Karte ist „lit“: die, deren Titel zuletzt in die Lesezone kam.
-         Die Lesezone beginnt unter dem Sticky-Panel (Mobil) bzw. unter der Nav
-         (Desktop) und endet ein Stück über dem unteren Rand. */
+      /* Desktop: genau eine Karte „lit“ in der Lesezone unter der Nav.
+         Mobil: normal scrollen, Titel füllen sich beim Vorbeikommen und bleiben an. */
       const inZone: HTMLElement[] = [];
       let zoneObserver: IntersectionObserver | undefined;
 
       const sync = () => {
+        if (!desktop.matches) {
+          for (const item of items) {
+            if (inZone.includes(item)) item.classList.add("is-lit");
+          }
+          return;
+        }
         const active = inZone[inZone.length - 1];
         for (const item of items) item.classList.toggle("is-lit", item === active);
       };
@@ -525,9 +565,10 @@ const cards = [
       const watchZone = () => {
         zoneObserver?.disconnect();
         inZone.length = 0;
-        const overlay = panel && getComputedStyle(panel).position === "sticky" ? panel.offsetHeight : 0;
-        const top = overlay ? overlay + 8 : Math.round(innerHeight * 0.18);
-        const bottom = overlay ? 12 : 28;
+        const zoneTop = desktop.matches
+          ? Math.round(innerHeight * 0.22)
+          : Math.round(innerHeight * 0.14);
+        const zoneBottom = desktop.matches ? "28%" : "20%";
         zoneObserver = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
@@ -535,11 +576,11 @@ const cards = [
               if (!item) continue;
               const idx = inZone.indexOf(item);
               if (entry.isIntersecting && idx < 0) inZone.push(item);
-              else if (!entry.isIntersecting && idx >= 0) inZone.splice(idx, 1);
+              else if (!entry.isIntersecting && idx >= 0 && desktop.matches) inZone.splice(idx, 1);
             }
             sync();
           },
-          { rootMargin: `-${top}px 0px -${bottom}% 0px`, threshold: 0 },
+          { rootMargin: `-${zoneTop}px 0px -${zoneBottom} 0px`, threshold: 0 },
         );
         for (const item of items) {
           const title = item.querySelector(".machen__card-title");
@@ -548,6 +589,7 @@ const cards = [
       };
 
       watchZone();
+      desktop.addEventListener("change", watchZone);
       let resizeFrame = 0;
       addEventListener(
         "resize",

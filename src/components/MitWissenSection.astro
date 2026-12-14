@@ -1,12 +1,16 @@
 ---
-// „Gut zu wissen.“ – drei Infopunkte. Die Fläche ist zugleich Ursprung der Brückenlinie
+// „Gut zu wissen.“ – vier Infopunkte. Die Fläche ist zugleich Ursprung der Brückenlinie
 // (gleiche Farbe wie die Linie, sie wächst unten rechts heraus in die Mitmachen-Section).
 const facts = [
-  { title: "Auf Wunsch anonym", text: "Du entscheidest, ob dein Name erscheint." },
+  { title: "Auf Wunsch anonym", text: "Du entscheidest bei jedem Kommentar, ob dein Name erscheint." },
   { title: "Kostenlos", text: "Mitmachen kostet nichts." },
   {
     title: "Es kommt an",
-    text: "Die Ergebnisse gehen gesammelt an die Foren vor Ort, wo Politik, Verwaltung und Wirtschaft am Tisch sitzen.",
+    text: "Die Ergebnisse sind ein Stimmungsbild, keine Wahl. Sie gehen gesammelt an die Foren vor Ort und fließen dort in die Verhandlungen zwischen Politik, Verwaltung und Wirtschaft ein. Unter jedem abgeschlossenen Beitrag schreibt das Kuratorium, was es daraus mitnimmt.",
+  },
+  {
+    title: "Eigene Fragen",
+    text: "Du hast selbst eine Frage zur City West? Leg ein Konto an und reich sie ein. Das Kuratorium prüft und veröffentlicht sie mit deinem Namen.",
   },
 ] as const;
 ---
@@ -131,18 +135,36 @@ const facts = [
     pointer-events: none;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 640px) and (max-width: 1099px) {
     .wissen__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Vier Spalten mit Trennlinien: Abstand links UND rechts der Linie gleich groß,
+     sonst läuft langer Text (z. B. „Es kommt an“) bis an die nächste Linie */
+  @media (min-width: 1100px) {
+    .wissen__grid {
+      --col-pad: clamp(1.25rem, 2.2vw, 2.25rem);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 0;
+    }
+
+    .wissen__item {
+      align-content: start;
+      padding-inline: var(--col-pad);
+    }
+
+    .wissen__item:first-child {
+      padding-left: 0;
+    }
+
+    .wissen__item:last-child {
+      padding-right: 0;
     }
 
     .wissen__item + .wissen__item {
-      padding-left: clamp(1.5rem, 4vw, 3.5rem);
       border-left: 1.5px solid rgb(245 241 228 / 0.2);
-    }
-
-    .wissen__grid {
-      column-gap: 0;
     }
   }
 

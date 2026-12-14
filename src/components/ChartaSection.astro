@@ -5,7 +5,7 @@ const goals = [
     suffix: "",
     locale: false,
     static: true,
-    text: "klimaneutral. Zehn Jahre früher als ganz Berlin.",
+    text: "klimaneutral. Fünf Jahre vor dem Berliner Ziel 2045.",
     accent: "var(--logo-purple)",
     bg: "var(--yellow-light)",
     fg: "var(--green)",
@@ -39,24 +39,14 @@ const goals = [
     fg: "var(--green)",
   },
 ] as const;
-
-// Themen der Charta als Chips (Anker auf der Charta-Seite)
-const themes = [
-  { id: "mobilitaet", label: "Mobilität & Digitales" },
-  { id: "klima", label: "Klima & Grün" },
-  { id: "wohnen", label: "Wohnen & Zusammenleben" },
-  { id: "wirtschaft", label: "Handel, Arbeit & Wissen" },
-  { id: "kultur", label: "Kultur & Nachtleben" },
-  { id: "staedtebau", label: "Städtebau & Plätze" },
-] as const;
 ---
 
 <section class="charta" id="charta" aria-labelledby="charta-heading">
   <div class="charta__pin">
     <div class="charta__head">
-      <h2 class="charta__title" id="charta-heading">79 Ziele. Eine offene Stadt.</h2>
+      <h2 class="charta__title" id="charta-heading">79 Ziele. <span class="charta__title-line">Eine offene Stadt.</span></h2>
       <p class="charta__sub">
-        Die <span class="charta__name">Charta 2040</span> ist unser gemeinsamer Plan für die City West. Vier Beispiele:
+        Die <span class="charta__name">Charta 2040</span> ist die gemeinsame Empfehlung aller Beteiligten für die City West. Vier Beispiele:
       </p>
     </div>
   </div>
@@ -111,18 +101,7 @@ const themes = [
     >
       <div class="charta__card-inner charta__card-inner--link">
         <a class="charta__link-title" href="/charta#ziele">Alle 79 Ziele entdecken</a>
-        <p class="charta__text">Die komplette Charta 2040, nach sechs Themen sortiert.</p>
-        <ul class="charta__chips" aria-label="Themen der Charta">
-          {
-            themes.map((t) => (
-              <li>
-                <a class="charta__chip" href={`/charta#${t.id}`}>
-                  {t.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <p class="charta__text">Die komplette Charta 2040, nach neun Themenfeldern sortiert.</p>
       </div>
     </div>
     <div class="charta__tail" aria-hidden="true"></div>
@@ -146,7 +125,7 @@ const themes = [
     --bottom-safe: clamp(1.25rem, 3.5vh, 2.25rem);
     --stack-inset: clamp(1.25rem, 3vh, 2rem);
     --card-size: min(
-      44rem,
+      40rem,
       calc(100vw - 2 * var(--gutter)),
       calc(100dvh - var(--top-safe) - var(--bottom-safe) - 8rem)
     );
@@ -195,19 +174,25 @@ const themes = [
   .charta__title {
     margin: 0;
     color: var(--green);
-    font-size: clamp(2.5rem, 7.2vw, 5rem);
+    font-size: clamp(2.25rem, 1.4rem + 4.6vw, 5rem);
     font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .charta__title-line {
+    display: block;
   }
 
   .charta__sub {
-    margin: clamp(0.65rem, 1.6vh, 1rem) auto 0;
-    max-width: 38rem;
+    margin: clamp(0.75rem, 1.8vh, 1.15rem) auto 0;
+    max-width: 34rem;
     color: var(--text);
-    font-size: clamp(1.125rem, 1.85vw, 1.5rem);
+    font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem);
     font-weight: 600;
     line-height: 1.35;
+    text-wrap: balance;
   }
 
   .charta__name {
@@ -275,8 +260,8 @@ const themes = [
     display: block;
     color: var(--accent);
     font-size: clamp(3.25rem, 16vw, 10rem);
-    font-size: clamp(3.25rem, 58cqh, 10rem);
-    font-weight: 800;
+    font-size: clamp(3.25rem, min(58cqh, 25cqw), 10rem);
+    font-weight: 900;
     font-style: italic;
     letter-spacing: -0.04em;
     text-transform: uppercase;
@@ -287,7 +272,7 @@ const themes = [
     color: var(--accent);
     font-size: clamp(2rem, 9.5vw, 5rem);
     font-size: clamp(2rem, 34cqh, 5rem);
-    font-weight: 800;
+    font-weight: 900;
     font-style: italic;
     letter-spacing: -0.04em;
     text-transform: uppercase;
@@ -300,7 +285,7 @@ const themes = [
     margin: 0;
     color: var(--card-fg);
     font-size: clamp(1rem, 1.35vw, 1.375rem);
-    font-size: clamp(1rem, 5.5cqw, 1.375rem);
+    font-size: clamp(1rem, 4.4cqw, 1.625rem);
     font-weight: 700;
     line-height: 1.32;
     letter-spacing: -0.02em;
@@ -317,39 +302,11 @@ const themes = [
   }
 
   .charta__card-inner--link {
-    justify-content: center;
+    position: relative;
+    justify-content: flex-end;
     gap: clamp(0.65rem, 1.6vh, 1rem);
   }
 
-  .charta__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .charta__chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.25rem;
-    padding: 0 0.85rem;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 1.5px rgb(27 74 20 / 0.3);
-    color: var(--green);
-    font-size: clamp(0.8125rem, 1vw, 0.9375rem);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
-  }
-
-  .charta__chip:hover,
-  .charta__chip:focus-visible {
-    background: var(--green);
-    color: var(--beige);
-  }
 
   .charta__link-title {
     display: block;
@@ -365,11 +322,38 @@ const themes = [
     text-transform: uppercase;
   }
 
+  /* ganze Karte klickbar */
+  .charta__link-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .charta__card--link:has(.charta__link-title:focus-visible) {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+  }
+
+  .charta__link-title:focus-visible {
+    outline: none;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .charta__card--link:hover,
-    .charta__card--link:focus-visible {
+    .charta__card--link:focus-within {
       transform: translate3d(0, calc(var(--lift-y, 0px) * -1 - 0.35rem), 0) scale(1.02);
       border-color: var(--green);
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 1023px) {
+    .charta {
+      --card-size: min(
+        32rem,
+        calc(100vw - 2 * var(--gutter)),
+        calc(100dvh - var(--top-safe) - var(--bottom-safe) - 8rem)
+      );
     }
   }
 
@@ -397,13 +381,21 @@ const themes = [
       height: 0;
     }
 
+    /* Mobil: kompakte Karten statt Quadrat – Zahl groß, Text direkt darunter */
     .charta__card {
       position: relative;
       top: auto;
+      container-type: inline-size;
       width: 100%;
       max-width: var(--card-size);
       margin: 0 auto clamp(1rem, 4vw, 1.35rem);
+      aspect-ratio: auto;
       transform: none;
+    }
+
+    .charta__card-inner {
+      gap: clamp(1.75rem, 9cqw, 2.5rem);
+      min-height: min(15rem, 72cqw);
     }
 
     .charta__card--link {
@@ -411,23 +403,25 @@ const themes = [
     }
 
     .charta__value {
-      font-size: clamp(2.35rem, 16vw, 4.25rem);
+      font-size: clamp(3.5rem, 16vw, 6rem);
+      font-size: clamp(3rem, 24cqw, 6rem);
     }
 
     .charta__value-line {
-      font-size: clamp(1.25rem, 9vw, 2rem);
+      font-size: clamp(1.75rem, 10vw, 3rem);
+      font-size: clamp(1.75rem, 14cqw, 3rem);
     }
 
     .charta__text {
-      font-size: clamp(0.9375rem, 3.8vw, 1.125rem);
+      font-size: clamp(1.0625rem, 4.4vw, 1.25rem);
     }
 
     .charta__card-inner {
-      padding: clamp(1rem, 4vw, 1.35rem);
+      padding: clamp(1.25rem, 5vw, 1.6rem);
     }
 
     .charta__link-title {
-      font-size: clamp(1.65rem, 9vw, 2.35rem);
+      font-size: clamp(1.85rem, 10vw, 2.5rem);
     }
   }
 

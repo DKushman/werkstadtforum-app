@@ -8,7 +8,7 @@ export {};
 const section = document.getElementById("orte");
 
 if (section) {
-  const desktop = matchMedia("(min-width: 641px)");
+  const desktop = matchMedia("(min-width: 1280px)");
   const tiles = [...section.querySelectorAll<HTMLElement>(".place[data-ort]")];
   const details = tiles.map((t) => t.querySelector("details")!);
   let pinned = tiles[0]?.dataset.ort ?? "";

@@ -11,7 +11,7 @@ const total = themen.reduce((sum, t) => sum + t.ziele.length, 0);
 <section class="ziele" id="ziele" aria-labelledby="ziele-title">
   <header class="ziele__head">
     <h2 class="ziele__title" id="ziele-title">Alle {total} Ziele.</h2>
-    <p class="ziele__lead">Sortiert in sechs Themen. Such dir aus, was dich interessiert.</p>
+    <p class="ziele__lead">Sortiert wie in der Charta: {themen.length} Themenfelder. Such dir aus, was dich interessiert.</p>
   </header>
 
   <div class="ziele__layout" data-ziele>
@@ -135,6 +135,11 @@ const total = themen.reduce((sum, t) => sum + t.ziele.length, 0);
     --tone-fg: #3b120a;
   }
 
+  .tone--brown {
+    --tone: #b98b6c;
+    --tone-fg: #2e1a0d;
+  }
+
   .tone--dark {
     --tone: var(--green);
     --tone-fg: var(--forum-text);
@@ -207,6 +212,8 @@ const total = themen.reduce((sum, t) => sum + t.ziele.length, 0);
     display: none;
   }
 
+  /* Leiste selbst nimmt Touch an (sonst wischt man nur zwischen den Chips ins Leere),
+     nur horizontal scrollbar */
   .ziele__nav-list {
     display: flex;
     gap: 0.45rem;
@@ -214,7 +221,11 @@ const total = themen.reduce((sum, t) => sum + t.ziele.length, 0);
     padding: 0.55rem var(--gutter);
     list-style: none;
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
+    touch-action: pan-x;
+    pointer-events: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
     mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
@@ -431,6 +442,7 @@ const total = themen.reduce((sum, t) => sum + t.ziele.length, 0);
     font-weight: 500;
     line-height: 1.45;
     letter-spacing: -0.01em;
+    white-space: pre-line; /* Aufzählungen a./b./c. aus dem Original */
   }
 
   .thema__forum {

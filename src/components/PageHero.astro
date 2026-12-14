@@ -12,7 +12,8 @@ interface Props {
   title: string[];
   /** optionale Unterzeile direkt unter der H1 */
   sub?: string;
-  lead: string;
+  /** Fließtext; alternativ Slot „lead“ für Text mit Links */
+  lead?: string;
   /** Vorgerasterte Figur (scripts/prepare-hero-figures.ts) – als Bitmap günstig zu rastern */
   image?: ImageMetadata;
   /** Alternativ: mehrere Figuren nebeneinander (leicht überlappend) */
@@ -32,7 +33,7 @@ const pinned = Astro.slots.has("sheet");
 ---
 
 <div
-  class:list={["about-pin", pinned && "about-pin--pinned", hasActions && "about-pin--actions", wide && "about-pin--wide", group && "about-pin--group"]}
+  class:list={["about-pin", pinned && "about-pin--pinned", hasActions && "about-pin--actions", wide && "about-pin--wide", group && "about-pin--group", flip && "about-pin--flip"]}
   id={pinned ? "about-pin" : undefined}
   style={`--fig-w: ${width}; --fig-h: ${height}; --flip: ${flip ? -1 : 1}`}
 >
@@ -55,8 +56,8 @@ const pinned = Astro.slots.has("sheet");
             </p>
           ) : null
         }
-        <p class="about-hero__lead">
-          <span class="about-hero__lead-in" style={sub ? "--in-delay: 0.24s" : undefined}>{lead}</span>
+        <p class="about-hero__lead" data-emoji-mask>
+          <span class="about-hero__lead-in" style={sub ? "--in-delay: 0.24s" : undefined}><slot name="lead">{lead}</slot></span>
         </p>
         {
           hasActions ? (
@@ -215,6 +216,7 @@ const pinned = Astro.slots.has("sheet");
     --mask-pad: 0.4rem;
     margin: calc(clamp(1.1rem, 3vh, 1.6rem) - var(--mask-pad)) calc(var(--mask-pad) * -1) calc(var(--mask-pad) * -1);
     padding: var(--mask-pad);
+    padding-top: calc(var(--mask-pad) + clamp(0.75rem, 2vh, 1.25rem));
     overflow: hidden;
   }
 
@@ -290,8 +292,52 @@ const pinned = Astro.slots.has("sheet");
 
     .about-pin--group .about-hero__figure {
       right: -30%;
-      width: min(146%, 84svh);
+      width: min(146%, 84svh, calc(100svh - 21rem) * 1.25);
       bottom: -9%;
+    }
+
+    /* Einzelfigur im Fluss: bekommt nur die Höhe unter Text und Buttons, kann sie also nie
+       überdecken. Rechts angeschnitten wie bisher (Bild ragt über die Bühne hinaus). */
+    .about-pin:not(.about-pin--group) .about-hero__figure {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      flex: 1 1 0;
+      width: auto;
+      min-height: 9rem;
+      aspect-ratio: auto;
+      margin: clamp(0.75rem, 2.5svh, 1.5rem) calc(var(--gutter) * -1) 0;
+    }
+
+    .about-pin:not(.about-pin--group) .about-hero__figure-in {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    /* gespiegelt: Wrapper ist per scaleX(-1) umgedreht, „rechts“ liegt dann bei flex-start */
+    .about-pin--flip:not(.about-pin--group) .about-hero__figure-in {
+      justify-content: flex-start;
+    }
+
+    .about-pin:not(.about-pin--group) .about-hero__investor {
+      width: auto;
+      max-width: none;
+      height: 106%;
+      margin-bottom: -6%;
+      translate: 14% 0;
+    }
+
+    .about-pin--flip:not(.about-pin--group) .about-hero__investor {
+      translate: -14% 0;
+    }
+
+    .about-pin--wide:not(.about-pin--group) .about-hero__investor {
+      translate: 22% 0;
+    }
+
+    .about-pin--wide.about-pin--flip .about-hero__investor {
+      translate: -22% 0;
     }
   }
 
@@ -377,6 +423,7 @@ const pinned = Astro.slots.has("sheet");
 
     .about-hero__title {
       font-size: 1em;
+      padding-left: 0;
     }
 
     .about-hero__lead {

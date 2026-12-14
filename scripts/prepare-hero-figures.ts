@@ -20,6 +20,8 @@ const jobs = [
   { file: "public/characters/grandpa.svg", name: "grandpa.webp" },
   { file: "public/characters/student.svg", name: "student.webp" },
   { file: "public/characters/AKTIV.svg", name: "aktiv.webp" },
+  { file: "public/characters/springendearchitektin.svg", name: "springendearchitektin.webp" },
+  { file: "public/characters/partner.svg", name: "partner.webp" },
 ];
 
 for (const job of jobs) {

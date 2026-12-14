@@ -6,14 +6,16 @@ interface Props {
   description: string;
   /** Kein Lenis – besser für lange Sticky-Layouts (z. B. /worum-gehts). */
   nativeScroll?: boolean;
+  /** Lenis-Trägheit (0–1, höher = direkter). Standard 0.14 (wie /partner-werden) */
+  scrollLerp?: number;
 }
 
-const { title, description, nativeScroll = false } = Astro.props;
+const { title, description, nativeScroll = false, scrollLerp } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="de" data-native-scroll={nativeScroll ? "" : undefined}>
+<html lang="de" data-native-scroll={nativeScroll ? "" : undefined} data-scroll-lerp={scrollLerp}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

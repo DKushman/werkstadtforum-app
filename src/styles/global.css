@@ -55,6 +55,15 @@
   font-display: swap;
 }
 
+/* nur für die kursiven Charta-Zahlen */
+@font-face {
+  font-family: "Work Sans";
+  src: url("/fonts/WorkSans-BlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Work Sans";
   src: url("/fonts/work-sans-latin-100-italic.woff2") format("woff2");
@@ -272,6 +281,9 @@ button {
 @keyframes line-rise {
   from {
     transform: translate3d(0, 110%, 0);
+  }
+  to {
+    transform: none;
   }
 }
 

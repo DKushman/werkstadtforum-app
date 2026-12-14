@@ -1,4 +1,5 @@
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 
 const desktopHero = matchMedia("(min-width: 641px)");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -73,7 +74,8 @@ if (!reduceMotion.matches && desktopHero.matches && !nativeScroll) {
   document.documentElement.classList.add("lenis", "lenis-smooth");
 
   const lenis = new Lenis({
-    lerp: 0.055,
+    // 0.14 wie zuerst auf /partner-werden: direkter, Sticky und Scroll laufen enger zusammen
+    lerp: Number(document.documentElement.dataset.scrollLerp) || 0.14,
     smoothWheel: true,
     touchMultiplier: 1.15,
     // Anker-Links sanft über Lenis (CSS scroll-behavior ist unter Lenis abgeschaltet)

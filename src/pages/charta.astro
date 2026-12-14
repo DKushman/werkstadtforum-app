@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import PageHero from "../components/PageHero.astro";
 import PillLink from "../components/PillLink.astro";
+import EmojiLink from "../components/EmojiLink.astro";
 import ChartaIdeeSection from "../components/ChartaIdeeSection.astro";
 import ChartaZieleSection from "../components/ChartaZieleSection.astro";
 import ChartaEntstehungTimeline from "../components/ChartaEntstehungTimeline.astro";
@@ -16,11 +17,8 @@ import finanziererin from "../assets/hero/finanziererin.webp";
 const title = "Charta 2040 – WerkStadtForum";
 const description =
   "79 Ziele für eine offene Stadt: Die Charta 2040 beschreibt, wie die City West im Jahr 2040 aussehen soll. Grüner, ruhiger, bezahlbarer und lebendiger.";
-const lead =
-  "Die Charta ist unser gemeinsamer Plan für die City West. Sie beschreibt, wie die Gegend im Jahr 2040 aussehen soll: grüner, ruhiger, bezahlbarer und lebendiger.";
 
-// Platzhalter: PDF liegt noch nicht im Projekt
-const pdfHref = "/downloads/charta-2040.pdf";
+const pdfHref = "/downloads/charta-city-west-2040.pdf";
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const jsonLd = {
@@ -48,11 +46,16 @@ const jsonLd = {
       <PageHero
         title={["Charta 2040"]}
         sub="79 Ziele für eine offene Stadt."
-        lead={lead}
         image={finanziererin}
         flip
         wide
       >
+        <Fragment slot="lead">
+          Die Charta 2040 wurde vom WerkStadtForum initiiert und gemeinsam mit den
+          <EmojiLink href="/wer-ist-dabei#kuratorium" emoji="🧭">Kuratoren</EmojiLink> verfasst. Sie ist die gemeinsame
+          Empfehlung von Politik, Wirtschaft, Fachleuten und Nachbarschaft und beschreibt, wie die City West im Jahr 2040
+          aussehen soll: grüner, ruhiger, bezahlbarer und lebendiger.
+        </Fragment>
         <Fragment slot="actions">
           <PillLink href="#ziele" label="Zu den Zielen" variant="on-beige" />
           <a class="hero-download" href={pdfHref} download>Charta herunterladen</a>

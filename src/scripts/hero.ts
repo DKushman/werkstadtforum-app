@@ -17,16 +17,17 @@ type Pupil = {
   socket?: { x: number; y: number; r: number };
 };
 
-const MAX: Record<string, number> = { a: 2.4, b: 3, c: 2.2, d: 4.5 };
+// a = Radfahrer, b = Blauer Typ, c = Herr im Nadelstreifen, d = Frau mit Brille (SVG-Einheiten der 620er-Zeichnung)
+const MAX: Record<string, number> = { a: 1.7, b: 2.1, c: 1.6, d: 3.2 };
 
-// Brillengläser der Architektin (Mittelpunkt, erlaubter Radius für den Pupillenmittelpunkt)
+// Brillengläser der Frau mit Brille (Mittelpunkt, erlaubter Radius für den Pupillenmittelpunkt)
 const LENSES = [
-  { x: 791.9, y: 89.5, r: 9.4 },
-  { x: 829.65, y: 84.15, r: 9.4 },
+  { x: 376.5, y: 74.8, r: 6.2 },
+  { x: 401.85, y: 70.85, r: 6.2 },
 ];
 
 /** Volle Auslenkung ab dieser Distanz (SVG-Einheiten) */
-const REACH = 140;
+const REACH = 95;
 
 const hero = document.querySelector<HTMLElement>("[data-hero]");
 const svg = hero?.querySelector<SVGSVGElement>(".scene__base");
@@ -134,6 +135,21 @@ if (sheet) {
     );
     sheetReveal.observe(sheetContent ?? sheet);
   }
+}
+
+/* Mobil: grüne Fläche mindestens so hoch wie Text + Illustration. Die Szene klebt unten und
+   landet am Ende des Heros – so liegt sie danach unter dem Text statt über dem Button. */
+const stage = document.getElementById("hero-stage");
+if (hero && sheetContent && stage) {
+  const mobile = matchMedia("(max-width: 640px)");
+  const fitSheet = () => {
+    if (!mobile.matches) return hero.style.removeProperty("--sheet-fit");
+    hero.style.setProperty("--sheet-fit", `${Math.ceil(sheetContent.offsetHeight + stage.offsetHeight)}px`);
+  };
+  const fitObserver = new ResizeObserver(fitSheet);
+  fitObserver.observe(sheetContent);
+  fitObserver.observe(stage);
+  mobile.addEventListener("change", fitSheet);
 }
 
 const processCards = document.querySelectorAll<HTMLElement>(".process-card");

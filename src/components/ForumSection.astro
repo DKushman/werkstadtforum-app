@@ -2,14 +2,14 @@
 import { Image } from "astro:assets";
 import PillLink from "./PillLink.astro";
 import mobilitaet from "../assets/forum/mobilitaet.jpg";
-import staedtebau from "../assets/forum/staedtebau.jpg";
+import staedtebau from "../assets/orte/breitscheidplatz.jpg";
 import stadtleben from "../assets/forum/stadtleben.jpg";
 
-// Fotos: Pexels (Ari Setiawan, Abdel Rahman Abu Baker, Masi)
+// Fotos: Pexels (Ari Setiawan, Dennis Wolfram, Masi)
 const topics = [
   {
     tag: "Mobilität",
-    question: "Ku'damm ohne Autos: Traum oder Albtraum?",
+    question: "Weniger Autos in der City West: Wie viel Verkehr verträgt die Innenstadt?",
     votes: 128,
     days: 5,
     image: mobilitaet,
@@ -18,11 +18,11 @@ const topics = [
   },
   {
     tag: "Städtebau",
-    question: "Hochhäuser am Breitscheidplatz: Wie hoch ist zu hoch?",
+    question: "Hochhäuser in der City West: Wie hoch ist zu hoch?",
     votes: 94,
     days: 9,
     image: staedtebau,
-    alt: "Hochhäuser am Potsdamer Platz in Berlin vor blauem Himmel",
+    alt: "Kaiser-Wilhelm-Gedächtniskirche am Breitscheidplatz zwischen Hochhäusern",
     href: "#diskussion-staedtebau",
   },
   {
@@ -40,7 +40,7 @@ const topics = [
 <section class="forum" id="forum" aria-labelledby="forum-heading">
   <header class="forum__head">
     <h2 class="forum__title" id="forum-heading">Gerade wird diskutiert.</h2>
-    <p class="forum__sub">Lies mit. Sag, was du denkst.</p>
+    <p class="forum__sub">Aktuelle Fragen aus dem Online-Forum. Lies mit und bring deine Sicht ein.</p>
   </header>
 
   <ul class="forum__track" data-lenis-prevent-horizontal>

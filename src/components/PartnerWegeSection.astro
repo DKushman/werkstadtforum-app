@@ -1,0 +1,184 @@
+---
+// „So kannst du dich beteiligen.“ – drei Beteiligungsmodelle für Unternehmen und Investoren.
+// Karten im Stil der Team-Karten (Gelb, Grün, Blau), Einblenden per scroll-driven CSS.
+const ways = [
+  {
+    title: "Projekt-Sponsoring",
+    text: "Du finanzierst gezielt ein Vorhaben: eine Studie, einen Testentwurf, eine Themen-Werkstatt oder eine Veranstaltungsreihe. Du weißt genau, wohin dein Geld fließt, und wirst als Unterstützer sichtbar.",
+    fit: "ein bestimmtes Thema voranbringen willst.",
+    tone: "yellow",
+  },
+  {
+    title: "Förderpartnerschaft",
+    text: "Du trägst die Arbeit des Forums dauerhaft mit und bist regelmäßig dabei: bei den Foren vor Ort, in den Arbeitsgruppen und im Netzwerk der City West.",
+    fit: "langfristig am Standort engagiert bist.",
+    tone: "green",
+  },
+  {
+    title: "Dialog-Partnerschaft",
+    text: "Du planst ein Vorhaben in der City West? Wir bringen dich früh mit Bezirk, Fachleuten und Nachbarschaft an einen Tisch. Offen und ergebnisoffen, bevor Konflikte entstehen.",
+    fit: "ein konkretes Projekt planst.",
+    tone: "blue",
+  },
+] as const;
+---
+
+<section class="wege" id="wege" aria-labelledby="wege-title">
+  <div class="wege__head">
+    <h2 class="wege__title" id="wege-title">So kannst du dich beteiligen.</h2>
+    <p class="wege__lead">
+      Investition ist Kraft für Weiterentwicklung. Hier sind drei Wege, wie du sie einbringst. Alles Weitere klären wir
+      gemeinsam im Gespräch.
+    </p>
+  </div>
+
+  <ol class="wege__grid">
+    {
+      ways.map((way, i) => (
+        <li class:list={["weg", `weg--${way.tone}`]} style={`--i: ${i}`}>
+          <span class="weg__nr" aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 class="weg__title">{way.title}</h3>
+          <p class="weg__text">{way.text}</p>
+          <p class="weg__fit">
+            <strong>Passt, wenn du</strong> {way.fit}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .wege {
+    position: relative;
+    padding-inline: var(--gutter);
+    background: var(--beige);
+    color: var(--green);
+    scroll-margin-top: 4rem;
+  }
+
+  .wege__head {
+    max-width: 44rem;
+  }
+
+  .wege__title {
+    margin: 0;
+    font-size: clamp(2.3rem, 9.5vw, 4.25rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .wege__lead {
+    max-width: 36rem;
+    margin: 0.85rem 0 0;
+    color: var(--text);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .wege__grid {
+    display: grid;
+    gap: clamp(0.9rem, 1.8vw, 1.35rem);
+    margin: clamp(1.75rem, 5vh, 2.75rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .weg {
+    --card-bg: var(--yellow-light);
+    --card-accent: var(--yellow);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.4vw, 2rem);
+    border-radius: clamp(1.5rem, 2.6vw, 2.25rem);
+    background: var(--card-bg);
+  }
+
+  .weg--green {
+    --card-bg: #d6f2c8;
+    --card-accent: var(--sheet);
+  }
+
+  .weg--blue {
+    --card-bg: #d5ebf8;
+    --card-accent: #7dc1ea;
+  }
+
+  .weg__nr {
+    display: grid;
+    place-items: center;
+    width: clamp(3.5rem, 5vw, 4.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--card-accent);
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+  }
+
+  .weg__title {
+    margin: clamp(1.5rem, 4vh, 2.25rem) 0 0;
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .weg__text {
+    margin: 0.65rem 0 0;
+    color: var(--text);
+    font-size: clamp(0.975rem, 1.1vw, 1.0625rem);
+    font-weight: 500;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  /* „Passt, wenn du …“ unten bündig, damit die Karten auf einer Linie enden */
+  .weg__fit {
+    margin: auto 0 0;
+    padding-top: clamp(1.1rem, 3vh, 1.5rem);
+    font-size: clamp(0.9375rem, 1.05vw, 1rem);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .weg__fit strong {
+    font-weight: 800;
+  }
+
+  @media (min-width: 900px) {
+    .wege__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .weg {
+        animation: weg-rise linear both;
+        animation-timeline: view();
+        animation-range: entry calc(5% + var(--i) * 8%) entry calc(55% + var(--i) * 8%);
+      }
+    }
+  }
+
+  @keyframes weg-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1.5rem, 0);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .weg {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

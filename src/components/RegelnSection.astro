@@ -44,6 +44,10 @@ const rules = [
       ))
     }
   </ol>
+
+  <p class="regeln__more">
+    <a class="regeln__more-link" href="/forenregeln">Alle Forenregeln →</a>
+  </p>
 </section>
 
 <style>
@@ -59,6 +63,29 @@ const rules = [
     padding-inline: var(--gutter);
     background: var(--beige);
     color: var(--green);
+  }
+
+  .regeln__more {
+    position: relative;
+    z-index: 2;
+    margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    font-weight: 800;
+  }
+
+  .regeln__more-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--green);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .regeln__more-link:hover,
+  .regeln__more-link:focus-visible {
+    color: var(--green-light);
   }
 
   .regeln__head {

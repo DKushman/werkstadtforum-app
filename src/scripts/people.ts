@@ -226,11 +226,16 @@ if (root) {
     stop.classList.add("is-on");
   };
 
-  const scrollProgress = (span: number, startRatio = 0.64) => {
+  const firstAnchor = () => {
     const first = stops[0]?.querySelector<HTMLElement>(".stop__orb") ?? stops[0];
-    if (!first) return 0;
+    if (!first) return null;
     const box = first.getBoundingClientRect();
-    const anchor = box.top + box.height * 0.42;
+    return box.top + box.height * 0.42;
+  };
+
+  const scrollProgress = (span: number, startRatio = 0.64) => {
+    const anchor = firstAnchor();
+    if (anchor === null) return 0;
     const start = window.innerHeight * startRatio;
     return clamp((start - anchor) / Math.max(1, span));
   };
@@ -245,13 +250,6 @@ if (root) {
     return o.top + o.height * 0.5;
   };
 
-  /* Abschnitt in die letzte Station: zügig, fertig sobald deren Scheibe bei 75 % der Viewport-Höhe ist.
-     Start, wenn die vorletzte Scheibe bei 80 % ist. */
-  const intoLastDraw = (c4: number, c5: number) => {
-    const vh = window.innerHeight;
-    return clamp((vh * 0.8 - c4) / Math.max(1, c5 - c4 + vh * 0.05));
-  };
-
   /** Letzter Abschnitt (Tail in die Mitmachen-Karten): erst, wenn der vorige komplett ist.
       Start bei Scheibenmitte auf 70 % der Viewport-Höhe, dann läuft die Spitze voraus. */
   const lastLegDraw = (c5: number) => {
@@ -262,14 +260,28 @@ if (root) {
     return smoothstep((vh * 0.7 - c5) / (span * 0.8));
   };
 
+  /* Abschnitt in die letzte Station: startet erst, wenn der vorige Abschnitt komplett in seiner
+     Scheibe angekommen ist, und ist fertig, sobald die letzte Scheibe bei 75 % der Viewport-Höhe ist
+     (mindestens 30 % Viewport-Höhe Scrollweg). Rein aus der Scrollposition, ohne Sprung. */
+  const intoLastAfter = (prevDoneAnchor: number, anchor: number, cLast: number) => {
+    const vh = window.innerHeight;
+    const doneAnchor = vh * 0.75 - (cLast - anchor);
+    return clamp((prevDoneAnchor - anchor) / Math.max(vh * 0.3, prevDoneAnchor - doneAnchor));
+  };
+
   const updateProgress = () => {
     if (reduced) return;
     const p = scrollProgress(trail?.offsetHeight ?? 1);
-    const lineP = scrollProgress((trail?.offsetHeight ?? 1) * 1.55, 0.78);
+    const lineSpan = (trail?.offsetHeight ?? 1) * 1.55;
+    const lineP = scrollProgress(lineSpan, 0.78);
     const step = 1 / (n + 1);
     const cPrev = n > 1 ? orbCenter(n - 2) : null;
     const cLast = orbCenter(n - 1);
-    const intoLast = cPrev !== null && cLast !== null ? intoLastDraw(cPrev, cLast) : 0;
+    const anchor = firstAnchor();
+    // Scrollstand (Anker der ersten Scheibe), an dem der vorletzte Abschnitt fertig ist
+    const prevDoneAnchor = window.innerHeight * 0.78 - (n - 2) * step * lineSpan;
+    const intoLast =
+      cPrev !== null && cLast !== null && anchor !== null ? intoLastAfter(prevDoneAnchor, anchor, cLast) : 0;
 
     for (let i = 0; i < n; i++) {
       const popAt = (i + 0.12) * step;

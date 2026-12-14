@@ -5,16 +5,14 @@ import CityWestMap from "./CityWestMap.astro";
 /**
  * x/y: Punkt auf der Karte (viewBox 1000 × 520).
  * side: Seite, auf der das Popover auf Desktop aufgeht.
- * Texte und Status für Tauentzienstraße und Zoologischer Garten sind Platzhalter.
+ * Texte für Tauentzienstraße und Zoologischer Garten sind Platzhalter.
  */
 const places = [
   {
     id: "breitscheidplatz",
     num: "1",
     name: "Breitscheidplatz",
-    text: "Das Herz der City West soll wieder ein Platz zum Bleiben werden.",
-    status: "Idee",
-    tone: "idee",
+    text: "Der Platz an der Gedächtniskirche, das Herz der City West.",
     x: 819,
     y: 212,
     side: "left",
@@ -23,9 +21,7 @@ const places = [
     id: "hardenbergplatz",
     num: "2",
     name: "Hardenbergplatz",
-    text: "Aus dem Busparkplatz wird das neue Eingangstor zur City West.",
-    status: "Idee",
-    tone: "idee",
+    text: "Der Bahnhofsvorplatz am Zoo, für viele der erste Eindruck der City West.",
     x: 765,
     y: 181,
     side: "left",
@@ -34,9 +30,7 @@ const places = [
     id: "kurfuerstendamm",
     num: "3",
     name: "Kurfürstendamm",
-    text: "Weniger Durchgangsverkehr, mehr Raum zum Flanieren.",
-    status: "Idee",
-    tone: "idee",
+    text: "Die bekannteste Straße der City West: Läden, Theater, Kinos und Cafés.",
     x: 600,
     y: 282,
     side: "right",
@@ -45,9 +39,7 @@ const places = [
     id: "messe",
     num: "4",
     name: "Messe / ICC",
-    text: "Ein neuer Standort für Forschung, Wohnen und Logistik.",
-    status: "Idee",
-    tone: "idee",
+    text: "Das Messegelände mit Funkturm und dem ICC, das seit Jahren leer steht.",
     x: 150,
     y: 178,
     side: "right",
@@ -56,9 +48,7 @@ const places = [
     id: "tauentzien",
     num: "5",
     name: "Tauentzienstraße",
-    text: "Die Einkaufsmeile bekommt breitere Gehwege, mehr Bäume und Platz zum Verweilen.",
-    status: "Idee",
-    tone: "idee",
+    text: "Die Einkaufsmeile zwischen Gedächtniskirche und KaDeWe.",
     x: 885,
     y: 256,
     side: "left",
@@ -67,9 +57,7 @@ const places = [
     id: "zoo",
     num: "6",
     name: "Zoologischer Garten",
-    text: "Der Zoo öffnet sich zur Stadt: neue Eingänge und Wege zum Hardenbergplatz.",
-    status: "Idee",
-    tone: "idee",
+    text: "Berlins ältester Zoo, mitten in der City West.",
     x: 850,
     y: 120,
     side: "left",
@@ -78,10 +66,13 @@ const places = [
 ---
 
 <section class="places" id="orte" data-active="breitscheidplatz" aria-labelledby="places-heading">
-  <header class="places__head">
-    <h2 class="places__title" id="places-heading">Wo und was wird gebaut?</h2>
-    <p class="places__sub">Sechs Orte, an denen sich die City West gerade verändert.</p>
-  </header>
+  <div class="places__head">
+    <h2 class="places__title" id="places-heading">Das ist die City West.</h2>
+    <p class="places__sub">
+      Vom Breitscheidplatz über den Bahnhof Zoo bis zum ICC: Die City West ist eines der bekanntesten Viertel
+      Berlins, mit Einkaufsstraßen, Theatern, dem Zoo und dem Messegelände. Diese sechs Orte prägen sie.
+    </p>
+  </div>
 
   <div class="places__stage">
     <div class="places__board">
@@ -100,7 +91,6 @@ const places = [
                   </span>
                   <span class="place__headline">
                     <span class="place__name">{p.name}</span>
-                    <span class={`place__status place__status--${p.tone}`}>{p.status}</span>
                   </span>
                   <svg class="place__chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                     <path
@@ -117,19 +107,6 @@ const places = [
                   <p class="place__text" id={`ort-${p.id}-text`}>
                     {p.text}
                   </p>
-                  <a class="place__link" href={`#diskussion-${p.id}`}>
-                    Zur Diskussion<span class="visually-hidden">: {p.name}</span>
-                    <svg class="place__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                      <path
-                        d="M3.5 8h8.2M8.8 4.8 12.2 8l-3.4 3.2"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </a>
                 </div>
               </details>
             </li>
@@ -140,7 +117,7 @@ const places = [
   </div>
 
   <div class="places__more">
-    <PillLink href="#alle-orte" label="Alle Orte ansehen" variant="on-beige" />
+    <PillLink href="/charta" label="Zur Charta 2040" variant="on-beige" />
   </div>
 </section>
 
@@ -167,14 +144,18 @@ const places = [
     font-weight: 800;
     line-height: 0.95;
     letter-spacing: -0.045em;
+    max-width: 14ch;
+    text-wrap: balance;
   }
 
   .places__sub {
+    max-width: 34rem;
     margin: clamp(0.5rem, 1.4vh, 0.85rem) 0 0;
     color: var(--green);
     font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.3;
+    text-wrap: pretty;
   }
 
   .places__stage {
@@ -321,29 +302,6 @@ const places = [
     letter-spacing: -0.03em;
   }
 
-  .place__status {
-    padding: 0.4em 0.8em;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-  }
-
-  .place__status--planung {
-    background: var(--green);
-    color: var(--forum-text);
-  }
-
-  .place__status--diskussion {
-    background: #a84422;
-    color: var(--beige);
-  }
-
-  .place__status--idee {
-    background: var(--accent-blue);
-    color: var(--accent-blue-fg);
-  }
 
   .place__chev {
     width: 1.1rem;
@@ -356,10 +314,8 @@ const places = [
     transform: rotate(180deg);
   }
 
+  /* Aufgeklappt nur noch der Text (ohne Link): gleichmäßiger Innenabstand */
   .place__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
     padding: 0 clamp(1.1rem, 2.4vw, 1.5rem) clamp(1rem, 2.2vw, 1.4rem);
   }
 
@@ -371,44 +327,25 @@ const places = [
     line-height: 1.35;
   }
 
-  .place__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    align-self: flex-start;
-    min-height: 44px;
-    color: var(--green);
-    font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-
-  .place__arrow {
-    width: 1.1em;
-    height: 1.1em;
-    transition: transform 0.35s var(--ease-bounce);
-  }
-
-  .place__link:hover .place__arrow,
-  .place__link:focus-visible .place__arrow {
-    transform: translateX(0.3em);
-  }
-
-  .place__link:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-  }
-
   .places__more {
     padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 0;
   }
 
-  /* ---------- Desktop: Karte links, Orte rechts (Dropdown), volle Content-Breite ---------- */
-  @media (min-width: 641px) {
+  /* Tablet / kleiner Desktop (gestapelt): Karte in der Höhe begrenzen, damit unter der klebenden
+     Karte genug Platz für die Aufklapp-Liste bleibt */
+  @media (min-width: 641px) and (max-width: 1279px) {
+    .places__map :global(.map) {
+      max-width: calc((100svh - 24rem) * 1000 / 520);
+      margin-inline: auto;
+    }
+  }
+
+  /* ---------- Breiter Desktop: Karte links, Orte rechts – darunter wie Mobil. Erst ab 1280px,
+     weil die Karte sonst zu niedrig wird und die Aufklapp-Liste nicht mehr daneben passt. ---------- */
+  @media (min-width: 1280px) {
     .places__board {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(17rem, 32rem);
+      grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 26rem);
       gap: clamp(1.25rem, 3.5vw, 3.5rem);
       align-items: stretch;
       width: 100%;
@@ -419,6 +356,7 @@ const places = [
     .places__map {
       position: sticky;
       top: calc(4.25rem + env(safe-area-inset-top, 0px) + 0.75rem);
+      align-self: start;
       width: 100%;
       aspect-ratio: 1000 / 520;
       padding: 0;
@@ -434,20 +372,19 @@ const places = [
       height: 100%;
     }
 
+    /* Liste so hoch wie die Karte: die Einträge teilen sich die Höhe (größere Pills) */
     .places__list {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      height: 0;
-      min-height: 100%;
+      align-self: stretch;
+      gap: 0.4rem;
       margin: 0;
-      overflow: hidden;
     }
 
-    /* Akkordeon: geschlossen = nur Summary, offen = Rest der Kartenhöhe */
+    /* Akkordeon: geschlossen = nur Summary, offen = Summary + Text (nur so hoch wie der Inhalt) */
     .place {
       display: flex;
-      flex: 0 0 auto;
+      flex: 1 1 auto;
       min-height: 0;
       scroll-margin-top: calc(4.25rem + env(safe-area-inset-top, 0px));
       width: 100%;
@@ -456,31 +393,15 @@ const places = [
       transition: none;
     }
 
-    .place:has(.place__card[open]) {
-      flex: 1 1 0;
-      min-height: 0;
-    }
-
     .place__card {
       display: flex;
       flex-direction: column;
+      justify-content: center;
       width: 100%;
-      min-height: 0;
-    }
-
-    .place:has(.place__card[open]) .place__card {
-      flex: 1;
-      min-height: 0;
-    }
-
-    .place__card[open] .place__body {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      overscroll-behavior: contain;
     }
 
     .place__top {
+      padding-block: 0.7rem;
       cursor: pointer;
     }
 
@@ -489,25 +410,13 @@ const places = [
     }
   }
 
-  @media (min-width: 1024px) {
-    .places__board {
-      grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 26rem);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .place,
     .place__card::after,
     .place__num,
     .place__num::before,
-    .place__chev,
-    .place__arrow {
+    .place__chev {
       transition: none;
-    }
-
-    .place__link:hover .place__arrow,
-    .place__link:focus-visible .place__arrow {
-      transform: none;
     }
   }
 </style>

@@ -1,0 +1,384 @@
+---
+import Base from "../layouts/Base.astro";
+import { Image } from "astro:assets";
+import Nav from "../components/Nav.astro";
+import PageHero from "../components/PageHero.astro";
+import PillLink from "../components/PillLink.astro";
+import WerZahlenSection from "../components/WerZahlenSection.astro";
+import PartnerWegeSection from "../components/PartnerWegeSection.astro";
+import PartnerBilanzSection from "../components/PartnerBilanzSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import partnerFigure from "../assets/hero/partner.webp";
+import andreas from "../assets/team/andreas-schulten.png";
+import "../styles/form.css";
+
+const title = "Partner werden – WerkStadtForum";
+const description =
+  "Investier in die Weiterentwicklung der City West: Als Partner des WerkStadtForums sitzen Unternehmen, Investoren und Institutionen mit am Tisch.";
+const lead =
+  "Der klimagerechte Umbau der City West braucht Kapital und Menschen, die Verantwortung übernehmen. Als Partner sitzt du mit Politik, Verwaltung und Nachbarschaft an einem Tisch und gestaltest die Rahmenbedingungen für deinen Standort mit.";
+
+// Track Record als Zahlen-Fläche (gleiche Komponente wie auf „Wer ist dabei?“)
+const stats = [
+  { kicker: "Seit", value: "2019", text: "an einem Tisch" },
+  { value: "79", text: "Leitsätze in der Charta City West 2040" },
+  { value: "65+", text: "Mitglieder bei den Foren vor Ort" },
+  { value: "18", text: "Fachleute im Kuratorium" }, // Zahl noch zu bestätigen
+];
+
+// Platzhalter: Versand-Endpoint fehlt noch
+const formAction = "/api/partner";
+
+const orgTypes = [
+  "Unternehmen",
+  "Verband oder Kammer",
+  "Politik oder Verwaltung",
+  "Wissenschaft oder Kultur",
+  "Verein oder Initiative",
+  "Andere",
+];
+
+// Auswahl passt zu den drei Wegen in PartnerWegeSection (+ Räume/Wissen)
+const ways = [
+  { value: "sponsoring", title: "Projekt-Sponsoring", text: "Ein bestimmtes Vorhaben gezielt finanzieren." },
+  { value: "foerderung", title: "Förderpartnerschaft", text: "Die Arbeit des Forums dauerhaft mittragen." },
+  { value: "dialog", title: "Dialog-Partnerschaft", text: "Ein eigenes Vorhaben früh mit allen besprechen." },
+  { value: "wissen", title: "Räume oder Wissen teilen", text: "Orte öffnen, Fachleute und Daten einbringen." },
+];
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Partner werden",
+  description,
+  url: canonical.href,
+  inLanguage: "de-DE",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "WerkStadtForum",
+    url: Astro.site?.href ?? "https://werkstadtforum.de/",
+  },
+};
+---
+
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Nav />
+  <div class="page-sheet">
+    <main>
+      <PageHero
+        title={["Partner werden"]}
+        sub="Mitgestalten statt abwarten."
+        lead={lead}
+        image={partnerFigure}
+        flip
+      >
+        <Fragment slot="actions">
+          <PillLink href="#anfrage" label="Gespräch vereinbaren" variant="on-beige" />
+        </Fragment>
+        <WerZahlenSection slot="sheet" id="bilanz-zahlen" heading="Darauf kannst du aufbauen." stats={stats} />
+      </PageHero>
+      <PartnerWegeSection />
+      <PartnerBilanzSection />
+      <section class="partner-sheet" id="anfrage" aria-labelledby="anfrage-title">
+          <div class="partner-sheet__content">
+            <div class="partner-sheet__intro">
+              <h2 class="partner-sheet__title" id="anfrage-title">Lass uns reden.</h2>
+              <p class="partner-sheet__text">
+                Erzähl uns kurz, wer du bist und was du vorhast. Ein paar Angaben reichen, alles Weitere klären wir im
+                persönlichen Gespräch.
+              </p>
+              <div class="partner-contact">
+                <Image src={andreas} alt="" widths={[120, 200]} sizes="5rem" class="partner-contact__photo" loading="lazy" decoding="async" />
+                <p class="partner-contact__text">
+                  <strong>Andreas Schulten</strong>
+                  <span>Ansprechpartner für Partnerschaften</span>
+                  <a href="mailto:wsf@werkstadtforum.de">wsf@werkstadtforum.de</a>
+                </p>
+              </div>
+            </div>
+
+            <form class="form partner-form" action={formAction} method="post">
+              <fieldset class="form__fieldset">
+                <legend class="form__legend">Organisation</legend>
+                <div class="form__field">
+                  <label class="form__label" for="p-org">Name der Organisation <span class="form__req">*</span></label>
+                  <input class="form__input" id="p-org" name="organisation" type="text" autocomplete="organization" required />
+                </div>
+                <div class="form__row form__row--2">
+                  <div class="form__field">
+                    <label class="form__label" for="p-type">Art der Organisation</label>
+                    <select class="form__input" id="p-type" name="art">
+                      <option value="">Bitte wählen</option>
+                      {orgTypes.map((type) => <option>{type}</option>)}
+                    </select>
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="p-web">Website</label>
+                    <input class="form__input" id="p-web" name="website" type="url" autocomplete="url" placeholder="https://" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form__fieldset">
+                <legend class="form__legend">Ansprechperson</legend>
+                <div class="form__row form__row--2">
+                  <div class="form__field">
+                    <label class="form__label" for="p-name">Name <span class="form__req">*</span></label>
+                    <input class="form__input" id="p-name" name="name" type="text" autocomplete="name" required />
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="p-role">Funktion</label>
+                    <input class="form__input" id="p-role" name="funktion" type="text" autocomplete="organization-title" />
+                  </div>
+                </div>
+                <div class="form__row form__row--2">
+                  <div class="form__field">
+                    <label class="form__label" for="p-mail">E-Mail <span class="form__req">*</span></label>
+                    <input class="form__input" id="p-mail" name="email" type="email" autocomplete="email" required />
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="p-tel">Telefon</label>
+                    <input class="form__input" id="p-tel" name="telefon" type="tel" autocomplete="tel" />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form__fieldset">
+                <legend class="form__legend">Wie möchtet ihr unterstützen?</legend>
+                <ul class="partner-form__ways">
+                  {
+                    ways.map((way) => (
+                      <li>
+                        <label class="form__option">
+                          <input type="checkbox" name="unterstuetzung" value={way.value} />
+                          <span class="form__option-check" aria-hidden="true" />
+                          <span class="form__option-title">{way.title}</span>
+                          <span class="form__option-text">{way.text}</span>
+                        </label>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </fieldset>
+
+              <div class="form__field">
+                <label class="form__label" for="p-text">Was ist euch wichtig?</label>
+                <textarea class="form__input" id="p-text" name="nachricht" rows="5"></textarea>
+              </div>
+
+              <label class="form__consent">
+                <input type="checkbox" name="datenschutz" required />
+                <span>
+                  Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr dazu in
+                  der <a href="/datenschutz">Datenschutzerklärung</a>.
+                </span>
+              </label>
+
+              <button class="form__submit cta cta--forum" type="submit">Anfrage senden</button>
+              <p class="form__note"><span aria-hidden="true">*</span> Pflichtfeld</p>
+            </form>
+          </div>
+      </section>
+    </main>
+  </div>
+  <SiteFooter />
+</Base>
+
+<style>
+  .partner-sheet {
+    --partner-nav: calc(clamp(4rem, 11vw, 4.75rem) + max(0.35rem, env(safe-area-inset-top, 0px)));
+    padding-block: 0;
+    background: var(--sheet);
+    color: var(--green);
+    scroll-margin-top: 0;
+    /* oben wie die Flächen der Seite, unten wie .page-sheet (sonst stehen die Ecken über dem Footer) */
+    border-radius: clamp(1.5rem, 3.2vw, 2.75rem) clamp(1.5rem, 3.2vw, 2.75rem) clamp(2.75rem, 6vw, 4.75rem)
+      clamp(2.75rem, 6vw, 4.75rem);
+  }
+
+  .partner-sheet__content {
+    display: grid;
+    gap: clamp(1.75rem, 4vh, 2.75rem);
+    padding: clamp(3.5rem, 10vh, 6rem) var(--gutter);
+  }
+
+  .partner-sheet__title {
+    margin: 0;
+    font-size: clamp(2.3rem, 9.5vw, 4.25rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .partner-sheet__text {
+    max-width: 26rem;
+    margin: clamp(0.85rem, 2vh, 1.2rem) 0 0;
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.38;
+  }
+
+  /* Ansprechpartner neben dem Formular, rundes Porträt auf Farbscheibe wie die Team-Karten */
+  .partner-contact {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: clamp(1.25rem, 3vh, 1.75rem);
+  }
+
+  .partner-contact__photo {
+    flex: none;
+    width: 5rem;
+    height: 5rem;
+    border: 0.3rem solid var(--yellow);
+    border-radius: 50%;
+    background: var(--yellow);
+    object-fit: cover;
+  }
+
+  .partner-contact__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0;
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    line-height: 1.3;
+  }
+
+  .partner-contact__text strong {
+    font-weight: 800;
+  }
+
+  .partner-contact__text span {
+    font-weight: 600;
+  }
+
+  .partner-contact__text a {
+    width: fit-content;
+    color: inherit;
+    font-weight: 700;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.18em;
+  }
+
+  .partner-form {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: clamp(1.25rem, 2.4vw, 2rem);
+    background: var(--pill-bg);
+  }
+
+  /* Unterstützungs-Karten: Mehrfachauswahl */
+  .partner-form__ways {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .partner-form__ways {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .form__option {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+    height: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(27 74 20 / 0.22);
+    color: var(--green);
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .form__option-check {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.05rem;
+    border-radius: 0.4rem;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+
+  .form__option-check::after {
+    content: "";
+    width: 0.65rem;
+    height: 0.35rem;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-15%) rotate(-45deg) scale(0);
+    transition: transform 0.25s var(--ease-bounce);
+  }
+
+  .form__option-title {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .form__option-text {
+    grid-column: 2;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .form__option:has(input:checked) {
+    background: var(--green);
+    box-shadow: none;
+    color: var(--beige);
+  }
+
+  .form__option:has(input:checked) .form__option-check {
+    background: var(--forum-text);
+    box-shadow: none;
+    color: var(--green);
+  }
+
+  .form__option:has(input:checked) .form__option-check::after {
+    transform: translateY(-15%) rotate(-45deg) scale(1);
+  }
+
+  @media (min-width: 900px) {
+    .partner-sheet {
+      --partner-nav: calc(clamp(0.65rem, 1.5vw, 1rem) * 2 + clamp(2.5rem, 3.4vw, 3.5rem));
+    }
+
+    .partner-sheet__content {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      align-items: start;
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .partner-sheet__intro {
+      position: sticky;
+      top: calc(var(--partner-nav) + 1.5rem);
+      align-self: start;
+      contain: layout paint;
+      isolation: isolate;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .form__option-check::after {
+      transition: none;
+    }
+
+  }
+</style>

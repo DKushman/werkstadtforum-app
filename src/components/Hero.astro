@@ -4,6 +4,7 @@ import PillLink from "./PillLink.astro";
 import ProcessCards from "./ProcessCards.astro";
 import ForumSection from "./ForumSection.astro";
 import JourneyLine from "./JourneyLine.astro";
+import EmojiLink from "./EmojiLink.astro";
 import scene from "../assets/scene.json";
 import "../styles/scene.css";
 
@@ -12,7 +13,7 @@ const words = ["planen", "bauen", "gestalten"];
 const sheetFirst =
   "Wir bringen alle an einen Tisch, bevor über die City West entschieden wird.";
 const sheetRest =
-  "Politik, Verwaltung, Eigentümer, Handel und Kultur bei den Foren vor Ort. Und alle anderen online im Forum.";
+  "Das WerkStadtForum ist eine Initiative, in der Politik, Wirtschaft, Investoren und Nachbarschaft den klimagerechteren Umbau der Berliner City West verhandeln. Der Plan: vom Konflikt zum Konsens.";
 ---
 
 <div class="hero-pin" id="hero-pin">
@@ -35,9 +36,7 @@ const sheetRest =
           </span>
         </h1>
         <p class="hero__subline">
-          <span class="hero__subline-in">
-            Das offene Forum für alle, die bei der Zukunft der City West mitreden wollen.
-          </span>
+          <span class="hero__subline-in"> Die Plattform, auf der Politik, Wirtschaft und Nachbarschaft die Zukunft der Berliner City West verhandeln. </span>
         </p>
       </div>
     </div>
@@ -57,6 +56,12 @@ const sheetRest =
         <span class="sheet__lead-in">
           <strong class="sheet__lead-strong">{sheetFirst}</strong>{" "}
           <span class="sheet__lead-rest">{sheetRest}</span>
+        </span>
+      </p>
+      <p class="sheet__kraft" data-emoji-mask>
+        <span class="sheet__kraft-in">
+          <EmojiLink href="#partner" emoji="🌱">Investitionen</EmojiLink> bedeuten Kraft für die Weiterentwicklung. Und
+          du redest mit.
         </span>
       </p>
       <PillLink href="/worum-gehts" label="Mehr zu uns" />
@@ -135,10 +140,10 @@ const sheetRest =
   }
 
   .sheet__lead {
-    max-width: min(52rem, 64vw);
+    max-width: min(54rem, 66vw);
     margin: 0 0 clamp(1.35rem, 3.2vh, 2.25rem);
     overflow: hidden;
-    font-size: clamp(1.55rem, 3.2vw, 2.85rem);
+    font-size: clamp(1.4rem, min(2.75vw, 4.4vh), 2.6rem);
     font-weight: 600;
     line-height: 1.06;
     letter-spacing: -0.04em;
@@ -152,6 +157,27 @@ const sheetRest =
 
   .sheet.is-revealed .sheet__lead-in {
     animation: line-in 0.85s var(--ease-out) both;
+  }
+
+  /* Zweite, kleinere Zeile unter dem Lead (mit Emoji-Link) */
+  .sheet__kraft {
+    max-width: min(40rem, 66vw);
+    margin: calc(clamp(1.35rem, 3.2vh, 2.25rem) * -0.45) 0 clamp(1.35rem, 3.2vh, 2.25rem);
+    overflow: hidden;
+    font-size: clamp(1.05rem, min(1.55vw, 2.5vh), 1.45rem);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--green);
+  }
+
+  .sheet__kraft-in {
+    display: block;
+    transform: translateY(110%);
+  }
+
+  .sheet.is-revealed .sheet__kraft-in {
+    animation: line-in 0.85s var(--ease-out) 0.12s both;
   }
 
   .sheet__lead-strong {
@@ -329,10 +355,11 @@ const sheetRest =
 
   .scene {
     --scene-grow: 1.06;
-    --scene-scale: 1.08;
-    /* Anteil der Illustration, der initial unter dem Fold liegt – geräteübergreifend gleich */
-    --scene-reveal: 14%;
-    --scene-nudge-x: clamp(0.5rem, 1.4vw, 1.35rem);
+    --scene-scale: 1.26;
+    /* Anteil der Illustration, der initial unter dem Fold liegt (Tischbeine/Füße) –
+       beim Scrollen fährt die ganze Zeichnung ins Bild */
+    --scene-reveal: 20%;
+    --scene-nudge-x: 0px; /* Komposition ist mittig */
     position: sticky;
     bottom: 0;
     z-index: 4;
@@ -352,16 +379,16 @@ const sheetRest =
     }
   }
 
-  /* Ganzes SVG im Seitenverhältnis 950/430, unten mittig. Die Breite lässt Luft fürs Scroll-Wachstum. */
+  /* Ganzes SVG im Seitenverhältnis 620/352 (siehe scripts/build-scene.ts), unten mittig. Die Breite lässt Luft fürs Scroll-Wachstum. */
   .stage {
     position: absolute;
     bottom: 0;
     left: 50%;
     width: min(
       calc(100cqw * var(--scene-scale) / var(--scene-grow)),
-      calc(100cqh * 950 / 430 * var(--scene-scale) / var(--scene-grow))
+      calc(100cqh * 620 / 352 * var(--scene-scale) / var(--scene-grow))
     );
-    aspect-ratio: 950 / 430;
+    aspect-ratio: 620 / 352;
     transform: translate(calc(-50% - var(--scene-nudge-x)), 0);
     pointer-events: auto;
   }
@@ -434,8 +461,9 @@ const sheetRest =
     .hero {
       --mobile-nav: clamp(4rem, 11vw, 4.75rem);
       --scene-mobile-h: clamp(15rem, 44dvh, 22.5rem);
-      --sheet-scroll-h: 70svh;
-      --sheet-scroll-h: 70dvh;
+      /* --sheet-fit = Text + Illustration (setzt src/scripts/hero.ts), damit die Szene beim Loslassen nichts überdeckt */
+      --sheet-scroll-h: max(70svh, var(--sheet-fit, 0px));
+      --sheet-scroll-h: max(70dvh, var(--sheet-fit, 0px));
       position: relative;
       display: flex;
       flex-direction: column;
@@ -466,9 +494,9 @@ const sheetRest =
       transform: none;
     }
 
+    /* Nur die Szene klebt; der Text scrollt normal mit der grünen Fläche */
     .sheet__content {
-      position: sticky;
-      top: calc(var(--mobile-nav) + max(0.65rem, env(safe-area-inset-top, 0px)) + 0.35rem);
+      position: relative;
       max-width: none;
       padding: clamp(1.5rem, 5vw, 2rem) var(--gutter) clamp(1.25rem, 4vw, 1.75rem);
     }
@@ -478,6 +506,13 @@ const sheetRest =
       font-size: clamp(1.42rem, 6.1vw, 2.05rem);
       line-height: 1.04;
       margin-bottom: clamp(1.15rem, 4vw, 1.65rem);
+    }
+
+    .sheet__kraft {
+      max-width: min(30rem, 96vw);
+      margin-top: calc(clamp(1.15rem, 4vw, 1.65rem) * -0.45);
+      margin-bottom: clamp(1.15rem, 4vw, 1.65rem);
+      font-size: clamp(1rem, 4.3vw, 1.2rem);
     }
 
     .hero__main {
@@ -528,8 +563,8 @@ const sheetRest =
 
     .scene {
       --scene-grow: 1;
-      --scene-scale: 1.12;
-      --scene-nudge-x: clamp(0.65rem, 2.8vw, 1.1rem);
+      --scene-scale: 1.04;
+      --scene-nudge-x: 0px;
       position: sticky;
       bottom: 0;
       z-index: 4;
@@ -545,7 +580,7 @@ const sheetRest =
       left: 50%;
       width: min(
         calc(100cqw * var(--scene-scale) / var(--scene-grow)),
-        calc(100cqh * 950 / 430 * var(--scene-scale) / var(--scene-grow))
+        calc(100cqh * 620 / 352 * var(--scene-scale) / var(--scene-grow))
       );
       transform: translate(calc(-50% - var(--scene-nudge-x)), 0);
       pointer-events: auto;
@@ -582,13 +617,15 @@ const sheetRest =
     .line__in,
     .hero__subline-in,
     .sheet__lead-in,
+    .sheet__kraft-in,
     .rotator__track,
     .scene {
       animation: none;
       transform: none;
     }
 
-    .sheet.is-revealed .sheet__lead-in {
+    .sheet.is-revealed .sheet__lead-in,
+    .sheet.is-revealed .sheet__kraft-in {
       animation: none;
     }
 

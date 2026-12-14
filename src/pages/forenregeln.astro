@@ -1,0 +1,128 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/legal.css";
+
+const title = "Forenregeln – WerkStadtForum";
+const description =
+  "Die Regeln für das Online-Forum des WerkStadtForums: Streiten ja, aber anständig. Und so wird moderiert.";
+
+const toc = [
+  { id: "thema", label: "Bleib beim Thema" },
+  { id: "respekt", label: "Kritik an Ideen, nicht an Menschen" },
+  { id: "hetze", label: "Keine Hetze" },
+  { id: "ehrlich", label: "Schreib ehrlich" },
+  { id: "schutz", label: "Schütz andere" },
+  { id: "werbung", label: "Keine Werbung" },
+  { id: "rechte", label: "Respektiere Rechte" },
+  { id: "moderation", label: "Wie moderiert wird" },
+  { id: "einspruch", label: "Nicht einverstanden?" },
+  { id: "ergebnisse", label: "Was mit deiner Stimme passiert" },
+];
+---
+
+<Base title={title} description={description}>
+  <Nav />
+  <div class="page-sheet">
+    <main class="legal">
+      <header class="legal__head">
+        <h1 class="legal__title">Forenregeln</h1>
+        <p class="legal__stand">Gelten für alle im Online-Forum – auch für Partner und Kuratorium.</p>
+        <p class="legal__summary">Sieben Regeln, damit hier alle gern mitreden. <strong>Streiten ja. Aber anständig.</strong></p>
+      </header>
+
+      <div class="legal__layout">
+        <nav class="legal__toc" aria-label="Inhalt">
+          <p class="legal__toc-label">Inhalt</p>
+          <ol>
+            {
+              toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <div class="legal__body">
+          <section id="thema" aria-labelledby="thema-h">
+            <h2 id="thema-h"><span>1</span> Bleib beim Thema</h2>
+            <p>
+              Hier geht es um die City West: um Plätze, Straßen, Häuser, Grün, Verkehr und darum, wie wir hier 2040 leben wollen.
+            </p>
+          </section>
+
+          <section id="respekt" aria-labelledby="respekt-h">
+            <h2 id="respekt-h"><span>2</span> Kritik an Ideen, nicht an Menschen</h2>
+            <p>
+              Hart in der Sache ist okay. Beleidigungen, Herabwürdigung und persönliche Angriffe nicht.
+            </p>
+          </section>
+
+          <section id="hetze" aria-labelledby="hetze-h">
+            <h2 id="hetze-h"><span>3</span> Keine Hetze</h2>
+            <p>
+              Keine Diskriminierung wegen Herkunft, Hautfarbe, Religion, Geschlecht, sexueller Orientierung, Behinderung oder Alter. Keine Aufrufe zu Gewalt.
+            </p>
+          </section>
+
+          <section id="ehrlich" aria-labelledby="ehrlich-h">
+            <h2 id="ehrlich-h"><span>4</span> Schreib ehrlich</h2>
+            <p>
+              Keine bewusst falschen Behauptungen, keine Mehrfach-Identitäten, keine gekauften oder automatisierten Stimmen.
+            </p>
+          </section>
+
+          <section id="schutz" aria-labelledby="schutz-h">
+            <h2 id="schutz-h"><span>5</span> Schütz andere</h2>
+            <p>
+              Keine Namen, Adressen, Fotos oder andere Daten von Privatpersonen. Auch nicht „zur Erklärung“.
+            </p>
+          </section>
+
+          <section id="werbung" aria-labelledby="werbung-h">
+            <h2 id="werbung-h"><span>6</span> Keine Werbung</h2>
+            <p>
+              Kein Spam, keine Werbelinks, keine Wahlwerbung für Parteien oder Kandidaturen.
+            </p>
+          </section>
+
+          <section id="rechte" aria-labelledby="rechte-h">
+            <h2 id="rechte-h"><span>7</span> Respektiere Rechte</h2>
+            <p>
+              Nur eigene Texte oder kurze, gekennzeichnete Zitate.
+            </p>
+          </section>
+
+          <section id="moderation" aria-labelledby="moderation-h">
+            <h2 id="moderation-h"><span>8</span> Wie moderiert wird</h2>
+            <ul>
+              <li><strong>Melden:</strong> Jeder Kommentar hat „Melden“. Ab der ersten Meldung wird er ausgeblendet, bis das Kuratorium ihn prüft – meist innerhalb von zwei Werktagen.</li>
+              <li><strong>Filter:</strong> Kommentare mit Links oder bestimmten Wörtern werden geprüft, bevor sie erscheinen.</li>
+              <li><strong>Entscheidung:</strong> Das Kuratorium gibt frei oder entfernt. Entfernte Kommentare erscheinen als „vom Kuratorium entfernt“.</li>
+              <li><strong>Sperre:</strong> Bei schweren oder wiederholten Verstößen sperren wir zeitweise oder dauerhaft.</li>
+              <li><strong>Missbrauch von Meldungen:</strong> Wer massenhaft unbegründet meldet, kann ebenfalls gesperrt werden.</li>
+            </ul>
+          </section>
+
+          <section id="einspruch" aria-labelledby="einspruch-h">
+            <h2 id="einspruch-h"><span>9</span> Nicht einverstanden?</h2>
+            <p>
+              Wurde dein Kommentar entfernt oder wurdest du gesperrt und du hältst das für falsch, schreib uns an <a href="mailto:wsf@werkstadtforum.de">wsf@werkstadtforum.de</a>. Wir schauen es uns noch einmal an und antworten dir mit Begründung.
+            </p>
+          </section>
+
+          <section id="ergebnisse" aria-labelledby="ergebnisse-h">
+            <h2 id="ergebnisse-h"><span>10</span> Was mit deiner Stimme passiert</h2>
+            <p>
+              Die Ergebnisse sind ein Stimmungsbild, keine repräsentative Umfrage und keine bindende Abstimmung. Das Kuratorium nimmt sie mit in die Foren vor Ort und schreibt unter abgeschlossene Beiträge, was es daraus mitnimmt.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <SiteFooter />
+</Base>

@@ -1,23 +1,25 @@
 ---
-// Kuratorium: 17 Fachleute. Bis die Karikaturen da sind, steht ein Initialen-Avatar (reines CSS).
+// Kuratorium: 18 Fachleute, alphabetisch. Bis die Karikaturen da sind, steht ein Initialen-Avatar (reines CSS).
+// org: null = ohne Institution (bei Martin Germer bewusst nicht nennen)
 const people = [
-  { name: "Stephan Allner", org: "Die Wohnkompanie Berlin" },
-  { name: "Dr. Matthias Blessing", org: "HK Rechtsanwälte" },
-  { name: "Jochen Brückmann", org: "VDGN" },
-  { name: "Sven Carstensen", org: "bulwiengesa AG" },
-  { name: "Martin Germer", org: "Pfarrer a. D., Kaiser-Wilhelm-Gedächtniskirche" },
-  { name: "Tim Heide", org: "Deutscher Werkbund Berlin" },
-  { name: "Stefan Jäckel", org: "ST raum a, Landschaftsarchitekt" },
-  { name: "Michael Knoll", org: "VBKI" },
-  { name: "Gottfried Kupsch", org: "AG City e. V." },
-  { name: "Prof. Christoph Langhof", org: "Langhof – Studio für Architektur und Design" },
-  { name: "Tim Renner", org: "Motor Music Records" },
-  { name: "Prof. Dr. Wolfgang Schäche", org: "Büro für Architektur und Stadtforschung" },
-  { name: "Benedikt Scholler", org: "pom+ Deutschland" },
-  { name: "Oliver Schruoffeneger", org: "Bezirksstadtrat Charlottenburg-Wilmersdorf" },
-  { name: "Andreas Schulten", org: "bulwiengesa AG" },
-  { name: "Dr. Sebastian Seelig", org: "BuroHappold Engineering Cities" },
-  { name: "Alyssa Weskamp", org: "Siemens AG" },
+  { name: "Stephan Allner", org: "Wohnkompanie", mail: "berlin@wohnkompanie.de" },
+  { name: "Eike Becker", org: "Eike Becker Architekten", mail: "eikebecker@eb-a.de" },
+  { name: "Dr. Matthias Blessing", org: "Hermann & Kollegen Rechtsanwälte", mail: "m.blessing@hk-law.de" },
+  { name: "Jochen Brückmann", org: "VDGN – Verband Deutscher Grundstücksnutzer e. V.", mail: "jochen.brueckmann@vdgn.de" },
+  { name: "Martin Germer", org: null, mail: "mgermer@web.de" },
+  { name: "Nicola Halder-Hass", org: "Bricks & Beyond", mail: "n.halder-hass@bricksandbeyond.de" },
+  { name: "Tim Heide", org: "Heide & von Beckerath", mail: "mail@heidevonbeckerath.com" },
+  { name: "Stefan Jäckel", org: "ST raum a", mail: "jaeckel@strauma.com" },
+  { name: "Michael Knoll", org: "GASAG AG", mail: "MKnoll@gasag.de" },
+  { name: "Gottfried Kupsch", org: null, mail: "g.kupsch@kupsch.com" },
+  { name: "Prof. Christoph Langhof", org: "Langhof", mail: "langhof@langhof.com" },
+  { name: "Susann Liepe", org: "Spektrum Berlin", mail: "liepe@lokation-s.de" },
+  { name: "Marie Neumüllers", org: "Urbanizers", mail: "raumdigital@urbanizers.de" },
+  { name: "Matthias Pink", org: "Savills", mail: "mpink@savills.de" },
+  { name: "Prof. Dr. Wolfgang Schäche", org: "Büro für Architektur und Stadtforschung", mail: "schaeche@architektur-stadtforschung.de" },
+  { name: "Lili Schäfer", org: "Bohnzirlewagen", mail: "schaefer@bohnzirlewagen.de" },
+  { name: "Oliver Schruoffeneger", org: "Stadtrat für Straßen und Grünflächen Charlottenburg-Wilmersdorf", mail: "schruoffeneger@charlottenburg-wilmersdorf.de" },
+  { name: "Uwe Timm", org: "AG City", mail: "u.timm@timm-retail-services.com" },
 ] as const;
 
 const tones = ["yellow", "green", "blue", "purple", "coral"] as const;
@@ -50,7 +52,10 @@ const initials = (name: string) => {
           </span>
           <span class="kura__body">
             <h3 class="kura__name">{person.name}</h3>
-            <p class="kura__org">{person.org}</p>
+            {person.org && <p class="kura__org">{person.org}</p>}
+            <a class="kura__mail" href={`mailto:${person.mail}`}>
+              {person.mail}
+            </a>
           </span>
         </li>
       ))
@@ -180,6 +185,37 @@ const initials = (name: string) => {
     font-weight: 500;
     line-height: 1.35;
     text-wrap: pretty;
+  }
+
+  /* E-Mail: unten in der Karte, lange Adressen dürfen umbrechen */
+  .kura__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  .kura__mail {
+    margin-top: auto;
+    padding-top: 0.45rem;
+    color: var(--green);
+    font-size: clamp(0.75rem, 0.88vw, 0.875rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+    transition: text-decoration-thickness 0.15s ease;
+  }
+
+  .kura__mail:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .kura__mail:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 0.2rem;
   }
 
   @media (min-width: 760px) {

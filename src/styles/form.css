@@ -1,0 +1,201 @@
+/* Formulare (Kontakt, Partner werden) – gemeinsame Bausteine */
+.form {
+  display: grid;
+  gap: clamp(1.1rem, 2.4vh, 1.5rem);
+}
+
+.form__row {
+  display: grid;
+  gap: inherit;
+}
+
+@media (min-width: 640px) {
+  .form__row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form__fieldset {
+  display: grid;
+  gap: clamp(0.9rem, 2vh, 1.15rem);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form__legend {
+  margin-bottom: 0.85rem;
+  padding: 0;
+  color: var(--green);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.form__field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.form__label {
+  color: var(--green);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+legend.form__label {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+.form__req {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.form__input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid rgb(27 74 20 / 0.22);
+  border-radius: 0.8rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  /* ≥ 16 px: kein Auto-Zoom auf iOS */
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+}
+
+.form__input::placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.form__input:hover {
+  border-color: rgb(27 74 20 / 0.45);
+}
+
+.form__input:focus-visible {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgb(27 74 20 / 0.18);
+}
+
+textarea.form__input {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+select.form__input {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%231b4a14' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+/* Auswahl-Pills (Radio/Checkbox): Input bleibt bedienbar, nur optisch versteckt */
+.form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px rgb(27 74 20 / 0.22);
+  color: var(--green);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.form__chip input,
+.form__option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form__chip:has(input:checked) {
+  background: var(--green);
+  color: var(--forum-text);
+  box-shadow: none;
+}
+
+.form__chip:has(input:focus-visible),
+.form__option:has(input:focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.form__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.form__consent input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.form__consent a {
+  color: var(--green);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.form__submit {
+  justify-self: start;
+  height: auto;
+  min-height: 3.25rem;
+  padding: 0 clamp(1.5rem, 2.4vw, 2.25rem);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.form__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+@media (max-width: 639px) {
+  .form__submit {
+    justify-self: stretch;
+  }
+}
